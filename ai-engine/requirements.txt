@@ -1,0 +1,4 @@
+opencv-python
+ultralytics==8.2.103
+numpy<2.0
+requests

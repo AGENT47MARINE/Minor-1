@@ -1,0 +1,55 @@
+# 🚀 Watchr AI Repository Exclusions
+
+# Python Virtual Environments
+**/venv/
+**/.venv/
+**/env/
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+**/*.pyd
+
+# Node.js Dependencies
+**/node_modules/
+**/dist/
+**/build/
+**/.next/
+**/out/
+**/npm-debug.log*
+**/yarn-debug.log*
+**/yarn-error.log*
+**/bun.lock
+**/bun.lockb
+**/.agents/
+**/skills/
+**/webapp-testing/
+
+# 🔐 Security & Sensitive Credentials
+**/.env
+**/.env.local
+**/.env.development.local
+**/.env.test.local
+**/.env.production.local
+**/*.pem
+**/*.key
+
+# 📁 Engine-Generated Data & Evidence
+**/ai-engine/evidence/
+**/ai-engine/auto_zones.json
+**/ai-engine/logs.txt
+**/ai-engine/__pycache__/
+**/backend/__pycache__/
+
+# IDE & Editor specific files
+**/.vscode/
+**/.idea/
+**/*.swp
+**/*.swo
+**/.DS_Store
+**/Thumbs.db
+
+# Documentation & Context Clutter
+**/*copy.md
+**/PROJECT_CONTEXT.md
+**/dashboard_context.md
+**/AI_Surveillance_Business_Idea (1).md
