@@ -3,3 +3,4 @@ opencv-python
 numpy<2.3
 lap
 requests
+transformers>=5.0

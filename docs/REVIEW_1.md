@@ -103,7 +103,7 @@ All scores are in `results/review1/`.
 
 ## 7. Demo
 
-Run `demo_review1.bat` and pick a clip: hiding found, normal shopping, a false alarm, or hiding missed. The [preparation notes](REVIEW_1_PREP.md) say what to show and say.
+Run `demo_review1.bat` from commit `88c5d5a` and pick a clip: hiding found, normal shopping, a false alarm, or hiding missed. The [preparation notes](REVIEW_1_PREP.md) say what to show and say.
 
 These demo videos were picked as clear examples. Say so, and quote 67%, not the demo.
 

@@ -1,0 +1,1118 @@
+{
+ "all": {
+  "videos": 163,
+  "right": 140,
+  "accuracy": 0.8588957055214724,
+  "found": 83,
+  "hiding": 92,
+  "recall": 0.9021739130434783,
+  "false_alarms": 14,
+  "normal": 71,
+  "false_alarm_rate": 0.19718309859154928,
+  "precision": 0.8556701030927835,
+  "auc": 0.9594304960195958
+ },
+ "hiding in a bag, recall": 0.9830508474576272,
+ "hiding in clothes, recall": 0.7575757575757576,
+ "normal with a bag, false alarm rate": 0.42857142857142855,
+ "no bag visible": {
+  "videos": 90,
+  "right": 74,
+  "accuracy": 0.8222222222222222,
+  "found": 25,
+  "hiding": 33,
+  "recall": 0.7575757575757576,
+  "false_alarms": 8,
+  "normal": 57,
+  "false_alarm_rate": 0.14035087719298245,
+  "precision": 0.7575757575757576,
+  "auc": 0.9340776182881446
+ },
+ "when: AUC inside hiding videos": 0.8269132452414661,
+ "per group": {
+  "striped shirt": {
+   "videos": 36,
+   "right": 35,
+   "accuracy": 0.9722222222222222,
+   "found": 16,
+   "hiding": 17,
+   "recall": 0.9411764705882353,
+   "false_alarms": 0,
+   "normal": 19,
+   "false_alarm_rate": 0.0,
+   "precision": 1.0,
+   "auc": 1.0
+  },
+  "white shirt": {
+   "videos": 30,
+   "right": 26,
+   "accuracy": 0.8666666666666667,
+   "found": 12,
+   "hiding": 15,
+   "recall": 0.8,
+   "false_alarms": 1,
+   "normal": 15,
+   "false_alarm_rate": 0.06666666666666667,
+   "precision": 0.9230769230769231,
+   "auc": 0.96
+  },
+  "purple shirts": {
+   "videos": 43,
+   "right": 31,
+   "accuracy": 0.7209302325581395,
+   "found": 20,
+   "hiding": 23,
+   "recall": 0.8695652173913043,
+   "false_alarms": 9,
+   "normal": 20,
+   "false_alarm_rate": 0.45,
+   "precision": 0.6896551724137931,
+   "auc": 0.9065217391304348
+  },
+  "checked shirts": {
+   "videos": 16,
+   "right": 14,
+   "accuracy": 0.875,
+   "found": 8,
+   "hiding": 8,
+   "recall": 1.0,
+   "false_alarms": 2,
+   "normal": 8,
+   "false_alarm_rate": 0.25,
+   "precision": 0.8,
+   "auc": 0.96875
+  },
+  "navy shirts": {
+   "videos": 15,
+   "right": 12,
+   "accuracy": 0.8,
+   "found": 9,
+   "hiding": 11,
+   "recall": 0.8181818181818182,
+   "false_alarms": 1,
+   "normal": 4,
+   "false_alarm_rate": 0.25,
+   "precision": 0.9,
+   "auc": 0.8863636363636364
+  },
+  "red shirt": {
+   "videos": 7,
+   "right": 7,
+   "accuracy": 1.0,
+   "found": 5,
+   "hiding": 5,
+   "recall": 1.0,
+   "false_alarms": 0,
+   "normal": 2,
+   "false_alarm_rate": 0.0,
+   "precision": 1.0,
+   "auc": 1.0
+  },
+  "green shirt": {
+   "videos": 7,
+   "right": 6,
+   "accuracy": 0.8571428571428571,
+   "found": 6,
+   "hiding": 6,
+   "recall": 1.0,
+   "false_alarms": 1,
+   "normal": 1,
+   "false_alarm_rate": 1.0,
+   "precision": 0.8571428571428571,
+   "auc": 1.0
+  },
+  "women, and one other room": {
+   "videos": 9,
+   "right": 9,
+   "accuracy": 1.0,
+   "found": 7,
+   "hiding": 7,
+   "recall": 1.0,
+   "false_alarms": 0,
+   "normal": 2,
+   "false_alarm_rate": 0.0,
+   "precision": 1.0,
+   "auc": 1.0
+  }
+ },
+ "videos": [
+  {
+   "name": "Normal (7)",
+   "hiding": false,
+   "bag": true,
+   "margin": -2.759
+  },
+  {
+   "name": "Normal (8)",
+   "hiding": false,
+   "bag": false,
+   "margin": -3.272
+  },
+  {
+   "name": "Normal (9)",
+   "hiding": false,
+   "bag": false,
+   "margin": -3.681
+  },
+  {
+   "name": "Normal (10)",
+   "hiding": false,
+   "bag": false,
+   "margin": -2.036
+  },
+  {
+   "name": "Normal (70)",
+   "hiding": false,
+   "bag": true,
+   "margin": -0.697
+  },
+  {
+   "name": "Normal (71)",
+   "hiding": false,
+   "bag": true,
+   "margin": -0.845
+  },
+  {
+   "name": "Normal (72)",
+   "hiding": false,
+   "bag": true,
+   "margin": -2.602
+  },
+  {
+   "name": "Normal (73)",
+   "hiding": false,
+   "bag": false,
+   "margin": -1.07
+  },
+  {
+   "name": "Normal (74)",
+   "hiding": false,
+   "bag": false,
+   "margin": -2.252
+  },
+  {
+   "name": "Normal (75)",
+   "hiding": false,
+   "bag": false,
+   "margin": -3.82
+  },
+  {
+   "name": "Normal (76)",
+   "hiding": false,
+   "bag": false,
+   "margin": -3.643
+  },
+  {
+   "name": "Normal (77)",
+   "hiding": false,
+   "bag": false,
+   "margin": -4.358
+  },
+  {
+   "name": "Normal (78)",
+   "hiding": false,
+   "bag": false,
+   "margin": -0.452
+  },
+  {
+   "name": "Normal (79)",
+   "hiding": false,
+   "bag": false,
+   "margin": -1.786
+  },
+  {
+   "name": "Normal (80)",
+   "hiding": false,
+   "bag": false,
+   "margin": -4.112
+  },
+  {
+   "name": "Normal (81)",
+   "hiding": false,
+   "bag": false,
+   "margin": -2.502
+  },
+  {
+   "name": "Normal (82)",
+   "hiding": false,
+   "bag": false,
+   "margin": -0.002
+  },
+  {
+   "name": "Normal (83)",
+   "hiding": false,
+   "bag": false,
+   "margin": -1.046
+  },
+  {
+   "name": "Normal (84)",
+   "hiding": false,
+   "bag": false,
+   "margin": -1.339
+  },
+  {
+   "name": "Shoplifting (1)",
+   "hiding": true,
+   "bag": false,
+   "margin": 1.311
+  },
+  {
+   "name": "Shoplifting (16)",
+   "hiding": true,
+   "bag": true,
+   "margin": 1.302
+  },
+  {
+   "name": "Shoplifting (17)",
+   "hiding": true,
+   "bag": true,
+   "margin": 3.02
+  },
+  {
+   "name": "Shoplifting (18)",
+   "hiding": true,
+   "bag": true,
+   "margin": 5.183
+  },
+  {
+   "name": "Shoplifting (19)",
+   "hiding": true,
+   "bag": false,
+   "margin": 1.967
+  },
+  {
+   "name": "Shoplifting (20)",
+   "hiding": true,
+   "bag": false,
+   "margin": 2.764
+  },
+  {
+   "name": "Shoplifting (23)",
+   "hiding": true,
+   "bag": false,
+   "margin": 1.239
+  },
+  {
+   "name": "Shoplifting (25)",
+   "hiding": true,
+   "bag": false,
+   "margin": -0.285
+  },
+  {
+   "name": "Shoplifting (79)",
+   "hiding": true,
+   "bag": true,
+   "margin": 2.814
+  },
+  {
+   "name": "Shoplifting (80)",
+   "hiding": true,
+   "bag": true,
+   "margin": 5.794
+  },
+  {
+   "name": "Shoplifting (81)",
+   "hiding": true,
+   "bag": true,
+   "margin": 5.046
+  },
+  {
+   "name": "Shoplifting (82)",
+   "hiding": true,
+   "bag": true,
+   "margin": 6.915
+  },
+  {
+   "name": "Shoplifting (83)",
+   "hiding": true,
+   "bag": true,
+   "margin": 5.907
+  },
+  {
+   "name": "Shoplifting (84)",
+   "hiding": true,
+   "bag": true,
+   "margin": 7.531
+  },
+  {
+   "name": "Shoplifting (85)",
+   "hiding": true,
+   "bag": true,
+   "margin": 6.052
+  },
+  {
+   "name": "Shoplifting (86)",
+   "hiding": true,
+   "bag": true,
+   "margin": 4.781
+  },
+  {
+   "name": "Shoplifting (87)",
+   "hiding": true,
+   "bag": false,
+   "margin": 2.062
+  },
+  {
+   "name": "Normal (3)",
+   "hiding": false,
+   "bag": false,
+   "margin": -5.658
+  },
+  {
+   "name": "Normal (4)",
+   "hiding": false,
+   "bag": false,
+   "margin": -3.638
+  },
+  {
+   "name": "Normal (5)",
+   "hiding": false,
+   "bag": false,
+   "margin": -2.085
+  },
+  {
+   "name": "Normal (21)",
+   "hiding": false,
+   "bag": true,
+   "margin": 2.769
+  },
+  {
+   "name": "Normal (22)",
+   "hiding": false,
+   "bag": false,
+   "margin": -1.166
+  },
+  {
+   "name": "Normal (54)",
+   "hiding": false,
+   "bag": false,
+   "margin": -1.43
+  },
+  {
+   "name": "Normal (55)",
+   "hiding": false,
+   "bag": false,
+   "margin": -1.057
+  },
+  {
+   "name": "Normal (57)",
+   "hiding": false,
+   "bag": false,
+   "margin": -5.044
+  },
+  {
+   "name": "Normal (58)",
+   "hiding": false,
+   "bag": false,
+   "margin": -3.458
+  },
+  {
+   "name": "Normal (59)",
+   "hiding": false,
+   "bag": false,
+   "margin": -2.411
+  },
+  {
+   "name": "Normal (60)",
+   "hiding": false,
+   "bag": false,
+   "margin": -3.63
+  },
+  {
+   "name": "Normal (61)",
+   "hiding": false,
+   "bag": false,
+   "margin": -3.315
+  },
+  {
+   "name": "Normal (62)",
+   "hiding": false,
+   "bag": false,
+   "margin": -2.343
+  },
+  {
+   "name": "Normal (63)",
+   "hiding": false,
+   "bag": false,
+   "margin": -2.545
+  },
+  {
+   "name": "Normal (64)",
+   "hiding": false,
+   "bag": false,
+   "margin": -0.814
+  },
+  {
+   "name": "Shoplifting (10)",
+   "hiding": true,
+   "bag": true,
+   "margin": 3.724
+  },
+  {
+   "name": "Shoplifting (11)",
+   "hiding": true,
+   "bag": true,
+   "margin": 5.815
+  },
+  {
+   "name": "Shoplifting (12)",
+   "hiding": true,
+   "bag": true,
+   "margin": 2.83
+  },
+  {
+   "name": "Shoplifting (13)",
+   "hiding": true,
+   "bag": false,
+   "margin": 0.059
+  },
+  {
+   "name": "Shoplifting (60)",
+   "hiding": true,
+   "bag": true,
+   "margin": 2.738
+  },
+  {
+   "name": "Shoplifting (61)",
+   "hiding": true,
+   "bag": true,
+   "margin": 2.266
+  },
+  {
+   "name": "Shoplifting (62)",
+   "hiding": true,
+   "bag": true,
+   "margin": 2.235
+  },
+  {
+   "name": "Shoplifting (63)",
+   "hiding": true,
+   "bag": true,
+   "margin": 1.949
+  },
+  {
+   "name": "Shoplifting (64)",
+   "hiding": true,
+   "bag": true,
+   "margin": 2.83
+  },
+  {
+   "name": "Shoplifting (65)",
+   "hiding": true,
+   "bag": false,
+   "margin": 1.516
+  },
+  {
+   "name": "Shoplifting (66)",
+   "hiding": true,
+   "bag": false,
+   "margin": 2.729
+  },
+  {
+   "name": "Shoplifting (67)",
+   "hiding": true,
+   "bag": false,
+   "margin": 0.799
+  },
+  {
+   "name": "Shoplifting (68)",
+   "hiding": true,
+   "bag": false,
+   "margin": -0.268
+  },
+  {
+   "name": "Shoplifting (69)",
+   "hiding": true,
+   "bag": false,
+   "margin": -1.048
+  },
+  {
+   "name": "Shoplifting (70)",
+   "hiding": true,
+   "bag": false,
+   "margin": -0.039
+  },
+  {
+   "name": "Normal (2)",
+   "hiding": false,
+   "bag": false,
+   "margin": -6.557
+  },
+  {
+   "name": "Normal (6)",
+   "hiding": false,
+   "bag": false,
+   "margin": -2.783
+  },
+  {
+   "name": "Normal (17)",
+   "hiding": false,
+   "bag": true,
+   "margin": -5.427
+  },
+  {
+   "name": "Normal (18)",
+   "hiding": false,
+   "bag": false,
+   "margin": 0.677
+  },
+  {
+   "name": "Normal (19)",
+   "hiding": false,
+   "bag": false,
+   "margin": -2.458
+  },
+  {
+   "name": "Normal (20)",
+   "hiding": false,
+   "bag": false,
+   "margin": -1.423
+  },
+  {
+   "name": "Normal (24)",
+   "hiding": false,
+   "bag": false,
+   "margin": 0.619
+  },
+  {
+   "name": "Normal (44)",
+   "hiding": false,
+   "bag": false,
+   "margin": -3.079
+  },
+  {
+   "name": "Normal (45)",
+   "hiding": false,
+   "bag": true,
+   "margin": 0.69
+  },
+  {
+   "name": "Normal (46)",
+   "hiding": false,
+   "bag": true,
+   "margin": 0.787
+  },
+  {
+   "name": "Normal (47)",
+   "hiding": false,
+   "bag": false,
+   "margin": 0.695
+  },
+  {
+   "name": "Normal (48)",
+   "hiding": false,
+   "bag": false,
+   "margin": 0.726
+  },
+  {
+   "name": "Normal (49)",
+   "hiding": false,
+   "bag": false,
+   "margin": 1.579
+  },
+  {
+   "name": "Normal (50)",
+   "hiding": false,
+   "bag": false,
+   "margin": 0.496
+  },
+  {
+   "name": "Normal (53)",
+   "hiding": false,
+   "bag": false,
+   "margin": -2.315
+  },
+  {
+   "name": "Normal (65)",
+   "hiding": false,
+   "bag": false,
+   "margin": -3.308
+  },
+  {
+   "name": "Normal (66)",
+   "hiding": false,
+   "bag": false,
+   "margin": -4.228
+  },
+  {
+   "name": "Normal (67)",
+   "hiding": false,
+   "bag": false,
+   "margin": 0.281
+  },
+  {
+   "name": "Normal (68)",
+   "hiding": false,
+   "bag": false,
+   "margin": -2.992
+  },
+  {
+   "name": "Normal (69)",
+   "hiding": false,
+   "bag": true,
+   "margin": -4.223
+  },
+  {
+   "name": "Shoplifting (8)",
+   "hiding": true,
+   "bag": true,
+   "margin": 7.306
+  },
+  {
+   "name": "Shoplifting (9)",
+   "hiding": true,
+   "bag": true,
+   "margin": 5.099
+  },
+  {
+   "name": "Shoplifting (14)",
+   "hiding": true,
+   "bag": true,
+   "margin": 4.846
+  },
+  {
+   "name": "Shoplifting (15)",
+   "hiding": true,
+   "bag": false,
+   "margin": 1.659
+  },
+  {
+   "name": "Shoplifting (21)",
+   "hiding": true,
+   "bag": false,
+   "margin": -0.143
+  },
+  {
+   "name": "Shoplifting (22)",
+   "hiding": true,
+   "bag": true,
+   "margin": 1.729
+  },
+  {
+   "name": "Shoplifting (29)",
+   "hiding": true,
+   "bag": true,
+   "margin": 2.693
+  },
+  {
+   "name": "Shoplifting (52)",
+   "hiding": true,
+   "bag": true,
+   "margin": 1.897
+  },
+  {
+   "name": "Shoplifting (53)",
+   "hiding": true,
+   "bag": true,
+   "margin": 0.758
+  },
+  {
+   "name": "Shoplifting (54)",
+   "hiding": true,
+   "bag": true,
+   "margin": 0.043
+  },
+  {
+   "name": "Shoplifting (55)",
+   "hiding": true,
+   "bag": true,
+   "margin": 2.589
+  },
+  {
+   "name": "Shoplifting (56)",
+   "hiding": true,
+   "bag": true,
+   "margin": 3.299
+  },
+  {
+   "name": "Shoplifting (57)",
+   "hiding": true,
+   "bag": true,
+   "margin": 3.472
+  },
+  {
+   "name": "Shoplifting (58)",
+   "hiding": true,
+   "bag": false,
+   "margin": -0.144
+  },
+  {
+   "name": "Shoplifting (59)",
+   "hiding": true,
+   "bag": false,
+   "margin": -0.355
+  },
+  {
+   "name": "Shoplifting (71)",
+   "hiding": true,
+   "bag": true,
+   "margin": 1.356
+  },
+  {
+   "name": "Shoplifting (72)",
+   "hiding": true,
+   "bag": true,
+   "margin": 4.228
+  },
+  {
+   "name": "Shoplifting (73)",
+   "hiding": true,
+   "bag": true,
+   "margin": 3.489
+  },
+  {
+   "name": "Shoplifting (74)",
+   "hiding": true,
+   "bag": true,
+   "margin": 4.282
+  },
+  {
+   "name": "Shoplifting (75)",
+   "hiding": true,
+   "bag": true,
+   "margin": 5.381
+  },
+  {
+   "name": "Shoplifting (76)",
+   "hiding": true,
+   "bag": true,
+   "margin": 3.932
+  },
+  {
+   "name": "Shoplifting (77)",
+   "hiding": true,
+   "bag": false,
+   "margin": 0.817
+  },
+  {
+   "name": "Shoplifting (78)",
+   "hiding": true,
+   "bag": false,
+   "margin": 3.087
+  },
+  {
+   "name": "Normal (14)",
+   "hiding": false,
+   "bag": true,
+   "margin": -0.41
+  },
+  {
+   "name": "Normal (30)",
+   "hiding": false,
+   "bag": false,
+   "margin": -2.479
+  },
+  {
+   "name": "Normal (31)",
+   "hiding": false,
+   "bag": false,
+   "margin": -3.357
+  },
+  {
+   "name": "Normal (32)",
+   "hiding": false,
+   "bag": true,
+   "margin": -4.597
+  },
+  {
+   "name": "Normal (33)",
+   "hiding": false,
+   "bag": true,
+   "margin": 0.158
+  },
+  {
+   "name": "Normal (34)",
+   "hiding": false,
+   "bag": true,
+   "margin": 0.991
+  },
+  {
+   "name": "Normal (37)",
+   "hiding": false,
+   "bag": false,
+   "margin": -2.245
+  },
+  {
+   "name": "Normal (38)",
+   "hiding": false,
+   "bag": false,
+   "margin": -0.156
+  },
+  {
+   "name": "Shoplifting (3)",
+   "hiding": true,
+   "bag": false,
+   "margin": 0.693
+  },
+  {
+   "name": "Shoplifting (32)",
+   "hiding": true,
+   "bag": false,
+   "margin": 1.439
+  },
+  {
+   "name": "Shoplifting (33)",
+   "hiding": true,
+   "bag": false,
+   "margin": 3.641
+  },
+  {
+   "name": "Shoplifting (34)",
+   "hiding": true,
+   "bag": true,
+   "margin": 5.34
+  },
+  {
+   "name": "Shoplifting (35)",
+   "hiding": true,
+   "bag": true,
+   "margin": 3.856
+  },
+  {
+   "name": "Shoplifting (36)",
+   "hiding": true,
+   "bag": true,
+   "margin": 3.682
+  },
+  {
+   "name": "Shoplifting (39)",
+   "hiding": true,
+   "bag": false,
+   "margin": 2.294
+  },
+  {
+   "name": "Shoplifting (40)",
+   "hiding": true,
+   "bag": false,
+   "margin": 0.205
+  },
+  {
+   "name": "Normal (23)",
+   "hiding": false,
+   "bag": false,
+   "margin": -0.766
+  },
+  {
+   "name": "Normal (35)",
+   "hiding": false,
+   "bag": false,
+   "margin": -0.026
+  },
+  {
+   "name": "Normal (36)",
+   "hiding": false,
+   "bag": false,
+   "margin": -2.464
+  },
+  {
+   "name": "Normal (43)",
+   "hiding": false,
+   "bag": false,
+   "margin": 1.918
+  },
+  {
+   "name": "Shoplifting (2)",
+   "hiding": true,
+   "bag": false,
+   "margin": -0.92
+  },
+  {
+   "name": "Shoplifting (4)",
+   "hiding": true,
+   "bag": true,
+   "margin": 4.931
+  },
+  {
+   "name": "Shoplifting (6)",
+   "hiding": true,
+   "bag": true,
+   "margin": 4.296
+  },
+  {
+   "name": "Shoplifting (30)",
+   "hiding": true,
+   "bag": false,
+   "margin": 0.683
+  },
+  {
+   "name": "Shoplifting (31)",
+   "hiding": true,
+   "bag": true,
+   "margin": 5.401
+  },
+  {
+   "name": "Shoplifting (37)",
+   "hiding": true,
+   "bag": true,
+   "margin": 7.842
+  },
+  {
+   "name": "Shoplifting (38)",
+   "hiding": true,
+   "bag": true,
+   "margin": -1.526
+  },
+  {
+   "name": "Shoplifting (45)",
+   "hiding": true,
+   "bag": true,
+   "margin": 4.544
+  },
+  {
+   "name": "Shoplifting (46)",
+   "hiding": true,
+   "bag": true,
+   "margin": 5.427
+  },
+  {
+   "name": "Shoplifting (47)",
+   "hiding": true,
+   "bag": true,
+   "margin": 4.516
+  },
+  {
+   "name": "Shoplifting (48)",
+   "hiding": true,
+   "bag": true,
+   "margin": 3.468
+  },
+  {
+   "name": "Normal (15)",
+   "hiding": false,
+   "bag": false,
+   "margin": -2.776
+  },
+  {
+   "name": "Normal (41)",
+   "hiding": false,
+   "bag": false,
+   "margin": -3.217
+  },
+  {
+   "name": "Shoplifting (24)",
+   "hiding": true,
+   "bag": false,
+   "margin": 2.494
+  },
+  {
+   "name": "Shoplifting (41)",
+   "hiding": true,
+   "bag": false,
+   "margin": 0.784
+  },
+  {
+   "name": "Shoplifting (42)",
+   "hiding": true,
+   "bag": false,
+   "margin": 1.352
+  },
+  {
+   "name": "Shoplifting (43)",
+   "hiding": true,
+   "bag": true,
+   "margin": 5.745
+  },
+  {
+   "name": "Shoplifting (44)",
+   "hiding": true,
+   "bag": true,
+   "margin": 5.794
+  },
+  {
+   "name": "Normal (16)",
+   "hiding": false,
+   "bag": true,
+   "margin": 0.815
+  },
+  {
+   "name": "Shoplifting (5)",
+   "hiding": true,
+   "bag": false,
+   "margin": 4.124
+  },
+  {
+   "name": "Shoplifting (7)",
+   "hiding": true,
+   "bag": true,
+   "margin": 2.721
+  },
+  {
+   "name": "Shoplifting (26)",
+   "hiding": true,
+   "bag": true,
+   "margin": 3.133
+  },
+  {
+   "name": "Shoplifting (27)",
+   "hiding": true,
+   "bag": true,
+   "margin": 3.595
+  },
+  {
+   "name": "Shoplifting (28)",
+   "hiding": true,
+   "bag": true,
+   "margin": 1.02
+  },
+  {
+   "name": "Shoplifting (51)",
+   "hiding": true,
+   "bag": true,
+   "margin": 1.832
+  },
+  {
+   "name": "Normal (89)",
+   "hiding": false,
+   "bag": false,
+   "margin": -2.229
+  },
+  {
+   "name": "Normal (90)",
+   "hiding": false,
+   "bag": false,
+   "margin": -0.458
+  },
+  {
+   "name": "Shoplifting (50)",
+   "hiding": true,
+   "bag": false,
+   "margin": 0.449
+  },
+  {
+   "name": "Shoplifting (88)",
+   "hiding": true,
+   "bag": false,
+   "margin": 0.263
+  },
+  {
+   "name": "Shoplifting (89)",
+   "hiding": true,
+   "bag": false,
+   "margin": 3.735
+  },
+  {
+   "name": "Shoplifting (90)",
+   "hiding": true,
+   "bag": true,
+   "margin": 3.082
+  },
+  {
+   "name": "Shoplifting (91)",
+   "hiding": true,
+   "bag": true,
+   "margin": 1.675
+  },
+  {
+   "name": "Shoplifting (92)",
+   "hiding": true,
+   "bag": true,
+   "margin": 5.189
+  },
+  {
+   "name": "Shoplifting (93)",
+   "hiding": true,
+   "bag": true,
+   "margin": 4.247
+  }
+ ]
+}

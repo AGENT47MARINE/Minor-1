@@ -1,26 +1,32 @@
-"""Recognises what a tracked person is doing from a few seconds of video.
+"""Recognises a tracked person hiding an item, from a few seconds of video.
 
 1. Every 0.2 s the person is cut out of the picture.
-2. The first ten layers of YOLOv8n, unchanged, describe each cut-out as numbers.
-3. A small recurrent network (GRU), trained by us, reads the last few seconds
-   and gives the chance that the person is hiding an item.
+2. Every 0.8 s the last 16 cut-outs (3.2 s) go through V-JEPA 2, a video model
+   from Meta that already knows hand actions such as "putting something into
+   something". It is used unchanged and gives 1024 numbers.
+3. A small layer trained by us turns those numbers into the chance of hiding.
+
+Step 2 takes longer than one frame, so live video runs it in the background.
 """
+import logging
 import os
+import threading
 from collections import deque
 
 import cv2
 import numpy as np
 import torch
-from torch import nn
 
+logger = logging.getLogger(__name__)
 HERE = os.path.dirname(os.path.abspath(__file__))
 WEIGHTS = os.path.join(HERE, "action_model.pt")
+VIDEO_MODEL = os.environ.get("WATCHR_VIDEO_MODEL") or os.path.join(
+    os.path.expanduser("~"), "watchr-data", "models", "vjepa2-ssv2")
 CROPS_PER_SECOND = 5
 WINDOW = 16        # crops the model looks at: 3.2 seconds
-CROP_SIZE = 224
-GRID = 3           # each crop is described on a 3x3 grid, to keep where the hands are
-STEP = 2           # a new decision every 2 crops: 0.4 seconds
-SMOOTH = 3         # decisions averaged together before raising an alert
+CROP_SIZE = 256
+STEP = 4           # a new decision every 4 crops: 0.8 seconds
+SMOOTH = 2         # decisions averaged together before raising an alert
 
 # Only judge people who are close and not cut off at the side of the picture. In the
 # MNNIT videos 95% of shoppers fill at least 61% of the height and 99.9% are not cut off.
@@ -47,37 +53,49 @@ def crop_person(frame, box):
     return cv2.resize(cut, (CROP_SIZE, CROP_SIZE), interpolation=cv2.INTER_AREA)
 
 
-class CropEncoder:
-    """Frozen YOLOv8n backbone: crops in, one row of numbers per crop out."""
+class ClipEncoder:
+    """Frozen V-JEPA 2: a few seconds of cut-outs in, one row of 1024 numbers out."""
 
-    def __init__(self, device=None):
-        from ultralytics import YOLO
+    def __init__(self, folder=VIDEO_MODEL, device=None):
+        from transformers import VJEPA2ForVideoClassification
+        from transformers.utils import logging as hf_logging
 
+        hf_logging.disable_progress_bar()
         self.device = torch.device(device or ("cuda:0" if torch.cuda.is_available() else "cpu"))
-        layers = YOLO(os.path.join(HERE, "yolov8n.pt")).model.model[:10]
-        self.net = layers.to(self.device).eval().float()
+        self.dtype = torch.float16 if self.device.type == "cuda" else torch.float32
+        self.net = VJEPA2ForVideoClassification.from_pretrained(folder, dtype=self.dtype).to(self.device).eval()
+        self.mean = torch.tensor([0.485, 0.456, 0.406], device=self.device).view(3, 1, 1)
+        self.std = torch.tensor([0.229, 0.224, 0.225], device=self.device).view(3, 1, 1)
 
     @torch.inference_mode()
+    def __call__(self, clips):  # (clips, 16, 256, 256, 3), blue-green-red
+        x = torch.from_numpy(np.ascontiguousarray(clips[..., ::-1])).to(self.device)
+        x = (x.permute(0, 1, 4, 2, 3).float() / 255 - self.mean) / self.std
+        tokens = self.net.vjepa2(pixel_values_videos=x.to(self.dtype), skip_predictor=True).last_hidden_state
+        return self.net.pooler(tokens)
+
+
+class HidingModel:
+    """Cut-outs in, one score out. Above 0 means hiding."""
+
+    def __init__(self, weights=WEIGHTS, device=None):
+        self.encoder = ClipEncoder(device=device)
+        self.layer = torch.load(weights, map_location=self.encoder.device, weights_only=True)
+
     def __call__(self, crops):
-        x = torch.from_numpy(np.ascontiguousarray(crops[..., ::-1])).to(self.device)
-        x = self.net(x.permute(0, 3, 1, 2).float() / 255)
-        return nn.functional.adaptive_avg_pool2d(x, GRID).flatten(1)
+        x, m = self.encoder(np.stack(crops)[None]).float()[0], self.layer
+        return float((x - m["mean"]) / m["std"] @ m["w"] + m["b"] - m["threshold"])
 
 
-class ActionNet(nn.Module):
-    """Scores a sequence of crop descriptions. Higher means more like hiding."""
-
-    def __init__(self, inputs=256 * GRID * GRID, size=64):
-        super().__init__()
-        self.register_buffer("mean", torch.zeros(inputs))
-        self.register_buffer("std", torch.ones(inputs))
-        self.project = nn.Sequential(nn.Dropout(0.5), nn.Linear(inputs, size), nn.ReLU())
-        self.gru = nn.GRU(size, size, batch_first=True)
-        self.head = nn.Sequential(nn.Dropout(0.5), nn.Linear(size, 1))
-
-    def forward(self, x):  # (windows, WINDOW, inputs) -> (windows,)
-        states, _ = self.gru(self.project((x - self.mean) / self.std))
-        return self.head(states.mean(1)).squeeze(-1)
+def load_recogniser(device=None, background=False):
+    """Return an ActionRecogniser, or None (with the reason in the log) if it cannot run."""
+    if not os.path.exists(os.path.join(VIDEO_MODEL, "model.safetensors")):
+        logger.warning("Hiding detection is off: run ai-engine\\get_video_model.py once to download its model.")
+        return None
+    if not (torch.cuda.is_available() if device is None else str(device).startswith(("cuda", "0"))):
+        logger.warning("Hiding detection is off: it needs an NVIDIA GPU.")
+        return None
+    return ActionRecogniser(HidingModel(), background)
 
 
 class ActionRecogniser:
@@ -86,16 +104,30 @@ class ActionRecogniser:
     THRESHOLD = 0.5
     REPEAT_AFTER = 10.0  # seconds before the same person can be reported again
 
-    def __init__(self, weights=WEIGHTS, device=None):
-        self.encoder = CropEncoder(device)
-        self.nets = []
-        for state in torch.load(weights, map_location=self.encoder.device, weights_only=True):
-            net = ActionNet().to(self.encoder.device).eval()
-            net.load_state_dict(state)
-            self.nets.append(net)
-        self.people = {}
+    def __init__(self, model, background=False):
+        self.model, self.people = model, {}
+        self.waiting, self.wake = {}, threading.Condition()
+        self.background = background
+        if background:
+            threading.Thread(target=self._work, daemon=True).start()
 
-    @torch.inference_mode()
+    def _work(self):
+        while True:
+            with self.wake:
+                while not self.waiting:
+                    self.wake.wait()
+                key = next(iter(self.waiting))  # whoever has waited longest
+                person, crops = self.waiting.pop(key)
+            try:
+                self._judge(person, crops)
+            except Exception:
+                logger.exception("Hiding detection failed on one clip")
+
+    def _judge(self, person, crops):
+        person["scores"].append(self.model(crops))
+        if len(person["scores"]) == SMOOTH:
+            person["chance"] = round(float(1 / (1 + np.exp(-np.mean(person["scores"])))), 2)
+
     def update(self, objects, now):
         """objects: {person: (frame, box)} in the frame's own pixels.
 
@@ -103,27 +135,26 @@ class ActionRecogniser:
                  [people to report now]).
         """
         self.people = {k: p for k, p in self.people.items() if now - p["seen"] <= 1.0}
-        due = []
         for key, (frame, box) in objects.items():
             if not can_judge(frame, box):
                 continue
             p = self.people.setdefault(key, {
                 "next": now, "count": 0, "crops": deque(maxlen=WINDOW),
-                "logits": deque(maxlen=SMOOTH), "chance": None, "reported": None})
+                "scores": deque(maxlen=SMOOTH), "chance": None, "reported": None})
             p["seen"] = now
-            if now >= p["next"] - 1e-6:
-                p["next"] = max(p["next"] + 1 / CROPS_PER_SECOND, now)
-                due.append((p, crop_person(frame, box)))
-        if due:
-            for (p, _), row in zip(due, self.encoder(np.stack([c for _, c in due]))):
-                p["crops"].append(row)
-                p["count"] += 1
-                if len(p["crops"]) == WINDOW and (p["count"] - WINDOW) % STEP == 0:
-                    window = torch.stack(list(p["crops"]))[None]
-                    p["logits"].append(torch.cat([net(window) for net in self.nets]))
-                    if len(p["logits"]) == SMOOTH:
-                        mean = torch.stack(list(p["logits"])).mean(0)
-                        p["chance"] = round(torch.sigmoid(mean).mean().item(), 2)
+            if now < p["next"] - 1e-6:
+                continue
+            p["next"] = max(p["next"] + 1 / CROPS_PER_SECOND, now)
+            p["crops"].append(crop_person(frame, box))
+            p["count"] += 1
+            if len(p["crops"]) < WINDOW or (p["count"] - WINDOW) % STEP:
+                continue
+            if self.background:
+                with self.wake:  # a newer clip replaces one that is still waiting
+                    self.waiting[key] = (p, list(p["crops"]))
+                    self.wake.notify()
+            else:
+                self._judge(p, list(p["crops"]))
         alerts = []
         for key in objects:
             p = self.people.get(key)

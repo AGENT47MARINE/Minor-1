@@ -1,9 +1,7 @@
 """One step of the engine: frames in, annotated picture and measurements out."""
-import os
-
 import cv2
 
-from action_model import WEIGHTS, ActionRecogniser
+from action_model import ActionRecogniser, load_recogniser
 from fire_detection import FireDetector
 from identity_manager import IdentityManager
 from multi_camera import compose, to_mosaic
@@ -20,14 +18,14 @@ class Pipeline:
     FIRE_EVERY = 5           # check every 5th frame; fire does not need every one
 
     def __init__(self, num_cams, zones=None, model=None, device=None, detect_fire=True,
-                 detect_actions=True):
+                 detect_actions=True, live=False):
         self.trackers = [PersonTracker(model, device) for _ in range(num_cams)]
         self.identities = IdentityManager()
         self.zones = ZoneMapper(zones)
         self.scorer = SuspicionScorer()
         self.fire = [FireDetector() for _ in range(num_cams)] if detect_fire else []
-        self.actions = (ActionRecogniser(device=device)
-                        if detect_actions and os.path.exists(WEIGHTS) else None)
+        # live: judge actions in the background, so the picture never waits for them
+        self.actions = load_recogniser(device, background=live) if detect_actions else None
         self.previous = [None] * num_cams
         self.fire_since = {"fire": None, "smoke": None}
         self.fire_active = {"fire": False, "smoke": False}

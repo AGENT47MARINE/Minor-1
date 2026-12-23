@@ -28,7 +28,7 @@ def main():
     from pipeline import Pipeline
     from ultralytics.utils import ASSETS
 
-    pipe = Pipeline(1, device=args.device)
+    pipe = Pipeline(1, device=args.device, live=True)
     cap = cv2.VideoCapture(args.video) if args.video else None
     photo = cv2.imread(str(ASSETS / "bus.jpg"))
     times, people, warmup = [], 0, 10

@@ -1,0 +1,10 @@
+{
+ "videos": 47,
+ "frames with a person": 3721,
+ "shoplifting frames": 1489,
+ "frame AUC": 0.5384648714226912,
+ "95% range": [
+  0.4236479173703803,
+  0.644411780245615
+ ]
+}

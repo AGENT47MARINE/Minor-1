@@ -14,6 +14,7 @@ if errorlevel 1 (
 uv pip install --python .venv\Scripts\python.exe -r ai-engine\requirements.txt -r backend\requirements.txt pytest || goto failed
 call npm --prefix frontend ci || goto failed
 echo.
+.venv\Scripts\python.exe ai-engine\get_video_model.py || echo Could not download the video model. Hiding detection stays off until you run ai-engine\get_video_model.py
 echo Ready. Run start_watchr.bat
 pause
 exit /b 0

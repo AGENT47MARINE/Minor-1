@@ -1,24 +1,17 @@
-"""The action model's plumbing. Accuracy is measured in training/train_actions.py."""
+"""The action model's plumbing. Accuracy is measured in training/train_review2.py."""
+import threading
+
 import numpy as np
 import pytest
-import torch
 
 import action_model as am
 
 
-class FixedNet:
-    def __init__(self, logit):
-        self.logit = logit
-
-    def __call__(self, window):
-        assert window.shape == (1, am.WINDOW, 4)
-        return torch.full((1,), self.logit)
-
-
-def recogniser(logit):
-    r = am.ActionRecogniser.__new__(am.ActionRecogniser)
-    r.encoder, r.nets, r.people = (lambda crops: torch.zeros(len(crops), 4)), [FixedNet(logit)], {}
-    return r
+def recogniser(score, background=False):
+    def model(crops):
+        assert len(crops) == am.WINDOW and crops[0].shape == (256, 256, 3)
+        return score
+    return am.ActionRecogniser(model, background)
 
 
 def watch(r, seconds, start=0.0, height=300, fps=30, left=200):
@@ -63,4 +56,43 @@ def test_people_cut_off_at_the_side_are_not_judged():
 
 @pytest.mark.parametrize("box", [[-50, -20, 100, 400], [600, 100, 700, 500], [100, 50, 200, 350]])
 def test_crop_is_always_the_same_size(box):
-    assert am.crop_person(np.zeros((480, 640, 3), np.uint8), box).shape == (224, 224, 3)
+    assert am.crop_person(np.zeros((480, 640, 3), np.uint8), box).shape == (256, 256, 3)
+
+
+def test_a_slow_model_never_holds_up_the_video():
+    started, release = threading.Event(), threading.Event()
+
+    def slow(crops):
+        started.set()
+        release.wait(5)
+        return 3.0
+    r = am.ActionRecogniser(slow, background=True)
+    chance, _ = watch(r, 6)  # returns although the model has not answered yet
+    assert started.is_set() and chance is None
+    release.set()
+
+
+def test_background_answers_reach_the_right_person():
+    done = threading.Semaphore(0)
+
+    def model(crops):
+        done.release()
+        return 3.0 if crops[0].mean() > 100 else -3.0
+    r = am.ActionRecogniser(model, background=True)
+    dark, bright = np.zeros((480, 640, 3), np.uint8), np.full((480, 640, 3), 200, np.uint8)
+    box, chances = [200, 50, 300, 350, 0.9], {}
+    for i in range(24):
+        chances, _ = r.update({"a": (dark, box), "b": (bright, box)}, i / 5)
+        if i in (15, 19):
+            assert done.acquire(timeout=5) and done.acquire(timeout=5)
+    for _ in range(200):
+        chances, _ = r.update({"a": (dark, box), "b": (bright, box)}, 4.6)
+        if None not in chances.values():
+            break
+        threading.Event().wait(0.01)
+    assert chances["a"] < 0.1 and chances["b"] > 0.9
+
+
+def test_engine_still_runs_without_the_video_model(monkeypatch, tmp_path):
+    monkeypatch.setattr(am, "VIDEO_MODEL", str(tmp_path))
+    assert am.load_recogniser() is None

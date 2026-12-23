@@ -1,5 +1,7 @@
 # Review 1: how to present it
 
+> These notes are for the Review 1 version, git commit `88c5d5a`. `demo.bat` now runs the Review 2 model.
+
 ## The day before
 
 - [ ] Run `demo_review1.bat` on the laptop you will use, and play options 1 to 4.

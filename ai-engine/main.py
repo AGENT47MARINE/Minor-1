@@ -59,7 +59,7 @@ def run(args):
         if not zones:
             logger.info("No zones set: counting and tracking only. Use --calibrate to add zones.")
         pipeline = Pipeline(len(cams), zones, args.model, args.device, not args.no_fire,
-                            not args.no_actions)
+                            not args.no_actions, live=not args.fast)
         if args.backend.lower() != "none":
             client = BackendClient(args.backend)
 

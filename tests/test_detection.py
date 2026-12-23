@@ -38,7 +38,7 @@ def pan(image, step):
 
 
 def test_boxes_match_the_people(bus):
-    pipe = Pipeline(1, detect_fire=False)
+    pipe = Pipeline(1, detect_fire=False, detect_actions=False)
     result = pipe.process([bus], 0.0)
     _, [(scale, ox, oy)] = compose([bus])
     found = [[(p["box"][0] - ox) / scale, (p["box"][1] - oy) / scale,
@@ -50,7 +50,7 @@ def test_boxes_match_the_people(bus):
 
 
 def test_ids_stay_the_same_while_people_move(bus):
-    pipe = Pipeline(1, detect_fire=False)
+    pipe = Pipeline(1, detect_fire=False, detect_actions=False)
     ids = []
     for step in range(30):
         view, _ = pan(bus, step)
@@ -61,21 +61,21 @@ def test_ids_stay_the_same_while_people_move(bus):
 
 
 def test_no_ghost_boxes_after_people_leave(bus):
-    pipe = Pipeline(1, detect_fire=False)
+    pipe = Pipeline(1, detect_fire=False, detect_actions=False)
     for step in range(5):
         assert pipe.process([bus], step / 15)["people_count"] >= 3
     assert pipe.process([np.full_like(bus, 114)], 0.4)["people_count"] == 0
 
 
 def test_blank_and_noise_frames_have_no_people():
-    pipe = Pipeline(1, detect_fire=False)
+    pipe = Pipeline(1, detect_fire=False, detect_actions=False)
     noise = np.random.default_rng(0).integers(0, 255, (720, 1280, 3), np.uint8)
     for t, frame in enumerate([np.zeros_like(noise), noise, noise]):
         assert pipe.process([frame], t / 15)["people"] == []
 
 
 def test_offline_camera_does_not_shift_the_others(bus):
-    pipe = Pipeline(2, detect_fire=False)
+    pipe = Pipeline(2, detect_fire=False, detect_actions=False)
     result = pipe.process([None, bus], 0.0)
     assert result["people_count"] >= 3
     assert all(p["box"][0] >= 960 for p in result["people"])  # still in the second tile

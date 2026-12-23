@@ -22,7 +22,7 @@ def main(paths):
         image = cv2.imread(path)
         if image is None:
             raise SystemExit(f"Cannot read image: {path}")
-        result = Pipeline(1, detect_fire=False).process([image], 0.0)
+        result = Pipeline(1, detect_fire=False, detect_actions=False).process([image], 0.0)
         out = os.path.join(ROOT, "results", f"sample_{n}.jpg")
         cv2.imwrite(out, result["frame"])
         print(f"{out}: {result['people_count']} people")

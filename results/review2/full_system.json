@@ -1,0 +1,287 @@
+[
+ {
+  "video": "Normal (15)",
+  "hiding": false,
+  "highest chance": 0.02,
+  "first alert (s)": null,
+  "live speed: highest chance": 0.02,
+  "live speed: first alert (s)": null
+ },
+ {
+  "video": "Normal (23)",
+  "hiding": false,
+  "highest chance": 0.4,
+  "first alert (s)": null,
+  "live speed: highest chance": 0.4,
+  "live speed: first alert (s)": null
+ },
+ {
+  "video": "Normal (35)",
+  "hiding": false,
+  "highest chance": 0.68,
+  "first alert (s)": 5.0,
+  "live speed: highest chance": 0.68,
+  "live speed: first alert (s)": 5.1
+ },
+ {
+  "video": "Normal (36)",
+  "hiding": false,
+  "highest chance": 0.01,
+  "first alert (s)": null,
+  "live speed: highest chance": 0.01,
+  "live speed: first alert (s)": null
+ },
+ {
+  "video": "Normal (41)",
+  "hiding": false,
+  "highest chance": 0.01,
+  "first alert (s)": null,
+  "live speed: highest chance": 0.01,
+  "live speed: first alert (s)": null
+ },
+ {
+  "video": "Normal (43)",
+  "hiding": false,
+  "highest chance": 0.95,
+  "first alert (s)": 8.3,
+  "live speed: highest chance": 0.95,
+  "live speed: first alert (s)": 8.3
+ },
+ {
+  "video": "Shoplifting (2)",
+  "hiding": true,
+  "highest chance": 0.86,
+  "first alert (s)": 10.3,
+  "hiding times (s)": [
+   [
+    4.0,
+    6.6
+   ]
+  ],
+  "clip covers hiding": true,
+  "live speed: highest chance": 0.86,
+  "live speed: first alert (s)": 10.4
+ },
+ {
+  "video": "Shoplifting (24)",
+  "hiding": true,
+  "highest chance": 0.96,
+  "first alert (s)": 9.4,
+  "hiding times (s)": [
+   [
+    7.6,
+    9.4
+   ]
+  ],
+  "clip covers hiding": true,
+  "live speed: highest chance": 0.96,
+  "live speed: first alert (s)": 9.4
+ },
+ {
+  "video": "Shoplifting (30)",
+  "hiding": true,
+  "highest chance": 0.89,
+  "first alert (s)": 6.7,
+  "hiding times (s)": [
+   [
+    4.8,
+    6.6
+   ]
+  ],
+  "clip covers hiding": true,
+  "live speed: highest chance": 0.89,
+  "live speed: first alert (s)": 6.8
+ },
+ {
+  "video": "Shoplifting (31)",
+  "hiding": true,
+  "highest chance": 0.99,
+  "first alert (s)": 6.7,
+  "hiding times (s)": [
+   [
+    2.8,
+    9.0
+   ]
+  ],
+  "clip covers hiding": true,
+  "live speed: highest chance": 0.99,
+  "live speed: first alert (s)": 6.8
+ },
+ {
+  "video": "Shoplifting (37)",
+  "hiding": true,
+  "highest chance": 1.0,
+  "first alert (s)": 4.6,
+  "hiding times (s)": [
+   [
+    0.8,
+    7.0
+   ]
+  ],
+  "clip covers hiding": true,
+  "live speed: highest chance": 1.0,
+  "live speed: first alert (s)": 4.6
+ },
+ {
+  "video": "Shoplifting (38)",
+  "hiding": true,
+  "highest chance": 0.72,
+  "first alert (s)": 4.6,
+  "hiding times (s)": [
+   [
+    3.2,
+    5.0
+   ]
+  ],
+  "clip covers hiding": true,
+  "live speed: highest chance": 0.72,
+  "live speed: first alert (s)": 4.6
+ },
+ {
+  "video": "Shoplifting (4)",
+  "hiding": true,
+  "highest chance": 0.99,
+  "first alert (s)": 6.9,
+  "hiding times (s)": [
+   [
+    2.0,
+    4.2
+   ],
+   [
+    6.0,
+    7.0
+   ]
+  ],
+  "clip covers hiding": true,
+  "live speed: highest chance": 0.99,
+  "live speed: first alert (s)": 6.9
+ },
+ {
+  "video": "Shoplifting (41)",
+  "hiding": true,
+  "highest chance": 0.55,
+  "first alert (s)": 3.8,
+  "hiding times (s)": [
+   [
+    1.2,
+    3.4
+   ]
+  ],
+  "clip covers hiding": true,
+  "live speed: highest chance": 0.55,
+  "live speed: first alert (s)": 3.8
+ },
+ {
+  "video": "Shoplifting (42)",
+  "hiding": true,
+  "highest chance": 0.55,
+  "first alert (s)": 6.2,
+  "hiding times (s)": [
+   [
+    5.2,
+    9.4
+   ]
+  ],
+  "clip covers hiding": true,
+  "live speed: highest chance": 0.55,
+  "live speed: first alert (s)": 6.2
+ },
+ {
+  "video": "Shoplifting (43)",
+  "hiding": true,
+  "highest chance": 1.0,
+  "first alert (s)": 9.1,
+  "hiding times (s)": [
+   [
+    6.0,
+    10.2
+   ]
+  ],
+  "clip covers hiding": true,
+  "live speed: highest chance": 1.0,
+  "live speed: first alert (s)": 9.1
+ },
+ {
+  "video": "Shoplifting (44)",
+  "hiding": true,
+  "highest chance": 1.0,
+  "first alert (s)": 4.2,
+  "hiding times (s)": [
+   [
+    2.4,
+    11.0
+   ]
+  ],
+  "clip covers hiding": true,
+  "live speed: highest chance": 1.0,
+  "live speed: first alert (s)": 4.2
+ },
+ {
+  "video": "Shoplifting (45)",
+  "hiding": true,
+  "highest chance": 1.0,
+  "first alert (s)": 5.3,
+  "hiding times (s)": [
+   [
+    2.0,
+    11.0
+   ]
+  ],
+  "clip covers hiding": true,
+  "live speed: highest chance": 1.0,
+  "live speed: first alert (s)": 5.3
+ },
+ {
+  "video": "Shoplifting (46)",
+  "hiding": true,
+  "highest chance": 0.98,
+  "first alert (s)": 4.3,
+  "hiding times (s)": [
+   [
+    1.6,
+    5.8
+   ]
+  ],
+  "clip covers hiding": true,
+  "live speed: highest chance": 0.98,
+  "live speed: first alert (s)": 4.3
+ },
+ {
+  "video": "Shoplifting (47)",
+  "hiding": true,
+  "highest chance": 0.0,
+  "first alert (s)": null,
+  "live speed: highest chance": 0.0,
+  "live speed: first alert (s)": null
+ },
+ {
+  "video": "Shoplifting (48)",
+  "hiding": true,
+  "highest chance": 0.99,
+  "first alert (s)": 3.8,
+  "hiding times (s)": [
+   [
+    0.8,
+    5.0
+   ]
+  ],
+  "clip covers hiding": true,
+  "live speed: highest chance": 0.99,
+  "live speed: first alert (s)": 3.8
+ },
+ {
+  "video": "Shoplifting (6)",
+  "hiding": true,
+  "highest chance": 1.0,
+  "first alert (s)": 5.5,
+  "hiding times (s)": [
+   [
+    2.0,
+    4.2
+   ]
+  ],
+  "clip covers hiding": true,
+  "live speed: highest chance": 1.0,
+  "live speed: first alert (s)": 5.6
+ }
+]

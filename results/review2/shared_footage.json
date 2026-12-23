@@ -1,0 +1,92 @@
+[
+ {
+  "normal": "Normal (21)",
+  "hiding": "Shoplifting (61)",
+  "seconds": 4.3,
+  "seconds of marked hiding": 0.0
+ },
+ {
+  "normal": "Normal (2)",
+  "hiding": "Shoplifting (59)",
+  "seconds": 4.9,
+  "seconds of marked hiding": 0.0
+ },
+ {
+  "normal": "Normal (18)",
+  "hiding": "Shoplifting (58)",
+  "seconds": 9.7,
+  "seconds of marked hiding": 2.5
+ },
+ {
+  "normal": "Normal (19)",
+  "hiding": "Shoplifting (21)",
+  "seconds": 2.9,
+  "seconds of marked hiding": 0.0
+ },
+ {
+  "normal": "Normal (24)",
+  "hiding": "Shoplifting (21)",
+  "seconds": 8.7,
+  "seconds of marked hiding": 4.6
+ },
+ {
+  "normal": "Normal (44)",
+  "hiding": "Shoplifting (58)",
+  "seconds": 6.8,
+  "seconds of marked hiding": 0.0
+ },
+ {
+  "normal": "Normal (45)",
+  "hiding": "Shoplifting (8)",
+  "seconds": 8.4,
+  "seconds of marked hiding": 1.8
+ },
+ {
+  "normal": "Normal (47)",
+  "hiding": "Shoplifting (58)",
+  "seconds": 4.9,
+  "seconds of marked hiding": 2.8
+ },
+ {
+  "normal": "Normal (47)",
+  "hiding": "Shoplifting (59)",
+  "seconds": 1.0,
+  "seconds of marked hiding": 0.0
+ },
+ {
+  "normal": "Normal (48)",
+  "hiding": "Shoplifting (59)",
+  "seconds": 7.8,
+  "seconds of marked hiding": 2.2
+ },
+ {
+  "normal": "Normal (49)",
+  "hiding": "Shoplifting (59)",
+  "seconds": 3.9,
+  "seconds of marked hiding": 3.2
+ },
+ {
+  "normal": "Normal (50)",
+  "hiding": "Shoplifting (21)",
+  "seconds": 8.7,
+  "seconds of marked hiding": 3.5
+ },
+ {
+  "normal": "Normal (53)",
+  "hiding": "Shoplifting (21)",
+  "seconds": 1.0,
+  "seconds of marked hiding": 0.0
+ },
+ {
+  "normal": "Normal (68)",
+  "hiding": "Shoplifting (15)",
+  "seconds": 1.2,
+  "seconds of marked hiding": 0.0
+ },
+ {
+  "normal": "Normal (69)",
+  "hiding": "Shoplifting (22)",
+  "seconds": 2.4,
+  "seconds of marked hiding": 0.0
+ }
+]
