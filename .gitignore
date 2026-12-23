@@ -53,3 +53,7 @@
 **/PROJECT_CONTEXT.md
 **/dashboard_context.md
 **/AI_Surveillance_Business_Idea (1).md
+
+# Local tooling
+**/trt_cache/
+**/.pytest_cache/

@@ -1,0 +1,1295 @@
+{
+ "unseen people": {
+  "videos": 163,
+  "hiding": 92,
+  "normal": 71,
+  "found": 63,
+  "missed": 29,
+  "false_alarms": 25,
+  "accuracy": 0.6687116564417178,
+  "recall": 0.6847826086956522,
+  "precision": 0.7159090909090909,
+  "false_alarm_rate": 0.352112676056338,
+  "auc": 0.7389773423147581
+ },
+ "bag rule (bag visible = hiding)": {
+  "videos": 163,
+  "hiding": 92,
+  "normal": 71,
+  "found": 59,
+  "missed": 33,
+  "false_alarms": 14,
+  "accuracy": 0.7116564417177914,
+  "recall": 0.6413043478260869,
+  "precision": 0.8082191780821918,
+  "false_alarm_rate": 0.19718309859154928,
+  "auc": 0.7220606246172688
+ },
+ "always says hiding": {
+  "videos": 163,
+  "hiding": 92,
+  "normal": 71,
+  "found": 92,
+  "missed": 0,
+  "false_alarms": 71,
+  "accuracy": 0.5644171779141104,
+  "recall": 1.0,
+  "precision": 0.5644171779141104,
+  "false_alarm_rate": 1.0,
+  "auc": 0.5
+ },
+ "hiding in a bag, recall": 0.8305084745762712,
+ "hiding in clothes, recall": 0.42424242424242425,
+ "normal with a bag, false alarm rate": 0.42857142857142855,
+ "normal without a bag, false alarm rate": 0.3333333333333333,
+ "no-bag videos only, AUC": 0.5810738968633705,
+ "per group": {
+  "striped shirt": {
+   "videos": 36,
+   "hiding": 17,
+   "normal": 19,
+   "found": 17,
+   "missed": 0,
+   "false_alarms": 11,
+   "accuracy": 0.6944444444444444,
+   "recall": 1.0,
+   "precision": 0.6071428571428571,
+   "false_alarm_rate": 0.5789473684210527,
+   "auc": 0.9411764705882353
+  },
+  "white shirt": {
+   "videos": 30,
+   "hiding": 15,
+   "normal": 15,
+   "found": 2,
+   "missed": 13,
+   "false_alarms": 0,
+   "accuracy": 0.5666666666666667,
+   "recall": 0.13333333333333333,
+   "precision": 1.0,
+   "false_alarm_rate": 0.0,
+   "auc": 0.8355555555555556
+  },
+  "purple shirts": {
+   "videos": 43,
+   "hiding": 23,
+   "normal": 20,
+   "found": 18,
+   "missed": 5,
+   "false_alarms": 9,
+   "accuracy": 0.6744186046511628,
+   "recall": 0.782608695652174,
+   "precision": 0.6666666666666666,
+   "false_alarm_rate": 0.45,
+   "auc": 0.7717391304347826
+  },
+  "checked shirts": {
+   "videos": 16,
+   "hiding": 8,
+   "normal": 8,
+   "found": 3,
+   "missed": 5,
+   "false_alarms": 0,
+   "accuracy": 0.6875,
+   "recall": 0.375,
+   "precision": 1.0,
+   "false_alarm_rate": 0.0,
+   "auc": 0.703125
+  },
+  "navy shirts": {
+   "videos": 15,
+   "hiding": 11,
+   "normal": 4,
+   "found": 8,
+   "missed": 3,
+   "false_alarms": 3,
+   "accuracy": 0.6,
+   "recall": 0.7272727272727273,
+   "precision": 0.7272727272727273,
+   "false_alarm_rate": 0.75,
+   "auc": 0.6136363636363636
+  },
+  "red shirt": {
+   "videos": 7,
+   "hiding": 5,
+   "normal": 2,
+   "found": 5,
+   "missed": 0,
+   "false_alarms": 1,
+   "accuracy": 0.8571428571428571,
+   "recall": 1.0,
+   "precision": 0.8333333333333334,
+   "false_alarm_rate": 0.5,
+   "auc": 1.0
+  },
+  "green shirt": {
+   "videos": 7,
+   "hiding": 6,
+   "normal": 1,
+   "found": 6,
+   "missed": 0,
+   "false_alarms": 1,
+   "accuracy": 0.8571428571428571,
+   "recall": 1.0,
+   "precision": 0.8571428571428571,
+   "false_alarm_rate": 1.0,
+   "auc": 1.0
+  },
+  "women, and one other room": {
+   "videos": 9,
+   "hiding": 7,
+   "normal": 2,
+   "found": 4,
+   "missed": 3,
+   "false_alarms": 0,
+   "accuracy": 0.6666666666666666,
+   "recall": 0.5714285714285714,
+   "precision": 1.0,
+   "false_alarm_rate": 0.0,
+   "auc": 1.0
+  }
+ },
+ "videos": [
+  {
+   "name": "Normal (7)",
+   "hiding": false,
+   "people": "striped shirt",
+   "bag": true,
+   "score": 0.608
+  },
+  {
+   "name": "Normal (8)",
+   "hiding": false,
+   "people": "striped shirt",
+   "bag": false,
+   "score": 0.314
+  },
+  {
+   "name": "Normal (9)",
+   "hiding": false,
+   "people": "striped shirt",
+   "bag": false,
+   "score": 0.722
+  },
+  {
+   "name": "Normal (10)",
+   "hiding": false,
+   "people": "striped shirt",
+   "bag": false,
+   "score": 0.864
+  },
+  {
+   "name": "Normal (70)",
+   "hiding": false,
+   "people": "striped shirt",
+   "bag": true,
+   "score": 0.031
+  },
+  {
+   "name": "Normal (71)",
+   "hiding": false,
+   "people": "striped shirt",
+   "bag": true,
+   "score": 0.955
+  },
+  {
+   "name": "Normal (72)",
+   "hiding": false,
+   "people": "striped shirt",
+   "bag": true,
+   "score": 0.949
+  },
+  {
+   "name": "Normal (73)",
+   "hiding": false,
+   "people": "striped shirt",
+   "bag": false,
+   "score": 0.849
+  },
+  {
+   "name": "Normal (74)",
+   "hiding": false,
+   "people": "striped shirt",
+   "bag": false,
+   "score": 0.909
+  },
+  {
+   "name": "Normal (75)",
+   "hiding": false,
+   "people": "striped shirt",
+   "bag": false,
+   "score": 0.853
+  },
+  {
+   "name": "Normal (76)",
+   "hiding": false,
+   "people": "striped shirt",
+   "bag": false,
+   "score": 0.322
+  },
+  {
+   "name": "Normal (77)",
+   "hiding": false,
+   "people": "striped shirt",
+   "bag": false,
+   "score": 0.86
+  },
+  {
+   "name": "Normal (78)",
+   "hiding": false,
+   "people": "striped shirt",
+   "bag": false,
+   "score": 0.055
+  },
+  {
+   "name": "Normal (79)",
+   "hiding": false,
+   "people": "striped shirt",
+   "bag": false,
+   "score": 0.091
+  },
+  {
+   "name": "Normal (80)",
+   "hiding": false,
+   "people": "striped shirt",
+   "bag": false,
+   "score": 0.025
+  },
+  {
+   "name": "Normal (81)",
+   "hiding": false,
+   "people": "striped shirt",
+   "bag": false,
+   "score": 0.756
+  },
+  {
+   "name": "Normal (82)",
+   "hiding": false,
+   "people": "striped shirt",
+   "bag": false,
+   "score": 0.996
+  },
+  {
+   "name": "Normal (83)",
+   "hiding": false,
+   "people": "striped shirt",
+   "bag": false,
+   "score": 0.388
+  },
+  {
+   "name": "Normal (84)",
+   "hiding": false,
+   "people": "striped shirt",
+   "bag": false,
+   "score": 0.28
+  },
+  {
+   "name": "Shoplifting (1)",
+   "hiding": true,
+   "people": "striped shirt",
+   "bag": false,
+   "score": 0.973
+  },
+  {
+   "name": "Shoplifting (16)",
+   "hiding": true,
+   "people": "striped shirt",
+   "bag": true,
+   "score": 0.996
+  },
+  {
+   "name": "Shoplifting (17)",
+   "hiding": true,
+   "people": "striped shirt",
+   "bag": true,
+   "score": 0.992
+  },
+  {
+   "name": "Shoplifting (18)",
+   "hiding": true,
+   "people": "striped shirt",
+   "bag": true,
+   "score": 0.997
+  },
+  {
+   "name": "Shoplifting (19)",
+   "hiding": true,
+   "people": "striped shirt",
+   "bag": false,
+   "score": 0.969
+  },
+  {
+   "name": "Shoplifting (20)",
+   "hiding": true,
+   "people": "striped shirt",
+   "bag": false,
+   "score": 0.505
+  },
+  {
+   "name": "Shoplifting (23)",
+   "hiding": true,
+   "people": "striped shirt",
+   "bag": false,
+   "score": 0.976
+  },
+  {
+   "name": "Shoplifting (25)",
+   "hiding": true,
+   "people": "striped shirt",
+   "bag": false,
+   "score": 0.949
+  },
+  {
+   "name": "Shoplifting (79)",
+   "hiding": true,
+   "people": "striped shirt",
+   "bag": true,
+   "score": 0.997
+  },
+  {
+   "name": "Shoplifting (80)",
+   "hiding": true,
+   "people": "striped shirt",
+   "bag": true,
+   "score": 0.996
+  },
+  {
+   "name": "Shoplifting (81)",
+   "hiding": true,
+   "people": "striped shirt",
+   "bag": true,
+   "score": 0.996
+  },
+  {
+   "name": "Shoplifting (82)",
+   "hiding": true,
+   "people": "striped shirt",
+   "bag": true,
+   "score": 0.991
+  },
+  {
+   "name": "Shoplifting (83)",
+   "hiding": true,
+   "people": "striped shirt",
+   "bag": true,
+   "score": 0.997
+  },
+  {
+   "name": "Shoplifting (84)",
+   "hiding": true,
+   "people": "striped shirt",
+   "bag": true,
+   "score": 0.997
+  },
+  {
+   "name": "Shoplifting (85)",
+   "hiding": true,
+   "people": "striped shirt",
+   "bag": true,
+   "score": 0.997
+  },
+  {
+   "name": "Shoplifting (86)",
+   "hiding": true,
+   "people": "striped shirt",
+   "bag": true,
+   "score": 0.997
+  },
+  {
+   "name": "Shoplifting (87)",
+   "hiding": true,
+   "people": "striped shirt",
+   "bag": false,
+   "score": 0.985
+  },
+  {
+   "name": "Normal (3)",
+   "hiding": false,
+   "people": "white shirt",
+   "bag": false,
+   "score": 0.002
+  },
+  {
+   "name": "Normal (4)",
+   "hiding": false,
+   "people": "white shirt",
+   "bag": false,
+   "score": 0.002
+  },
+  {
+   "name": "Normal (5)",
+   "hiding": false,
+   "people": "white shirt",
+   "bag": false,
+   "score": 0.002
+  },
+  {
+   "name": "Normal (21)",
+   "hiding": false,
+   "people": "white shirt",
+   "bag": true,
+   "score": 0.021
+  },
+  {
+   "name": "Normal (22)",
+   "hiding": false,
+   "people": "white shirt",
+   "bag": false,
+   "score": 0.002
+  },
+  {
+   "name": "Normal (54)",
+   "hiding": false,
+   "people": "white shirt",
+   "bag": false,
+   "score": 0.002
+  },
+  {
+   "name": "Normal (55)",
+   "hiding": false,
+   "people": "white shirt",
+   "bag": false,
+   "score": 0.003
+  },
+  {
+   "name": "Normal (57)",
+   "hiding": false,
+   "people": "white shirt",
+   "bag": false,
+   "score": 0.001
+  },
+  {
+   "name": "Normal (58)",
+   "hiding": false,
+   "people": "white shirt",
+   "bag": false,
+   "score": 0.003
+  },
+  {
+   "name": "Normal (59)",
+   "hiding": false,
+   "people": "white shirt",
+   "bag": false,
+   "score": 0.002
+  },
+  {
+   "name": "Normal (60)",
+   "hiding": false,
+   "people": "white shirt",
+   "bag": false,
+   "score": 0.001
+  },
+  {
+   "name": "Normal (61)",
+   "hiding": false,
+   "people": "white shirt",
+   "bag": false,
+   "score": 0.003
+  },
+  {
+   "name": "Normal (62)",
+   "hiding": false,
+   "people": "white shirt",
+   "bag": false,
+   "score": 0.002
+  },
+  {
+   "name": "Normal (63)",
+   "hiding": false,
+   "people": "white shirt",
+   "bag": false,
+   "score": 0.002
+  },
+  {
+   "name": "Normal (64)",
+   "hiding": false,
+   "people": "white shirt",
+   "bag": false,
+   "score": 0.002
+  },
+  {
+   "name": "Shoplifting (10)",
+   "hiding": true,
+   "people": "white shirt",
+   "bag": true,
+   "score": 0.012
+  },
+  {
+   "name": "Shoplifting (11)",
+   "hiding": true,
+   "people": "white shirt",
+   "bag": true,
+   "score": 0.005
+  },
+  {
+   "name": "Shoplifting (12)",
+   "hiding": true,
+   "people": "white shirt",
+   "bag": true,
+   "score": 0.643
+  },
+  {
+   "name": "Shoplifting (13)",
+   "hiding": true,
+   "people": "white shirt",
+   "bag": false,
+   "score": 0.003
+  },
+  {
+   "name": "Shoplifting (60)",
+   "hiding": true,
+   "people": "white shirt",
+   "bag": true,
+   "score": 0.014
+  },
+  {
+   "name": "Shoplifting (61)",
+   "hiding": true,
+   "people": "white shirt",
+   "bag": true,
+   "score": 0.372
+  },
+  {
+   "name": "Shoplifting (62)",
+   "hiding": true,
+   "people": "white shirt",
+   "bag": true,
+   "score": 0.475
+  },
+  {
+   "name": "Shoplifting (63)",
+   "hiding": true,
+   "people": "white shirt",
+   "bag": true,
+   "score": 0.024
+  },
+  {
+   "name": "Shoplifting (64)",
+   "hiding": true,
+   "people": "white shirt",
+   "bag": true,
+   "score": 0.643
+  },
+  {
+   "name": "Shoplifting (65)",
+   "hiding": true,
+   "people": "white shirt",
+   "bag": false,
+   "score": 0.002
+  },
+  {
+   "name": "Shoplifting (66)",
+   "hiding": true,
+   "people": "white shirt",
+   "bag": false,
+   "score": 0.004
+  },
+  {
+   "name": "Shoplifting (67)",
+   "hiding": true,
+   "people": "white shirt",
+   "bag": false,
+   "score": 0.002
+  },
+  {
+   "name": "Shoplifting (68)",
+   "hiding": true,
+   "people": "white shirt",
+   "bag": false,
+   "score": 0.005
+  },
+  {
+   "name": "Shoplifting (69)",
+   "hiding": true,
+   "people": "white shirt",
+   "bag": false,
+   "score": 0.002
+  },
+  {
+   "name": "Shoplifting (70)",
+   "hiding": true,
+   "people": "white shirt",
+   "bag": false,
+   "score": 0.002
+  },
+  {
+   "name": "Normal (2)",
+   "hiding": false,
+   "people": "purple shirts",
+   "bag": false,
+   "score": 0.996
+  },
+  {
+   "name": "Normal (6)",
+   "hiding": false,
+   "people": "purple shirts",
+   "bag": false,
+   "score": 0.001
+  },
+  {
+   "name": "Normal (17)",
+   "hiding": false,
+   "people": "purple shirts",
+   "bag": true,
+   "score": 0.287
+  },
+  {
+   "name": "Normal (18)",
+   "hiding": false,
+   "people": "purple shirts",
+   "bag": false,
+   "score": 0.981
+  },
+  {
+   "name": "Normal (19)",
+   "hiding": false,
+   "people": "purple shirts",
+   "bag": false,
+   "score": 0.014
+  },
+  {
+   "name": "Normal (20)",
+   "hiding": false,
+   "people": "purple shirts",
+   "bag": false,
+   "score": 0.999
+  },
+  {
+   "name": "Normal (24)",
+   "hiding": false,
+   "people": "purple shirts",
+   "bag": false,
+   "score": 0.038
+  },
+  {
+   "name": "Normal (44)",
+   "hiding": false,
+   "people": "purple shirts",
+   "bag": false,
+   "score": 0.637
+  },
+  {
+   "name": "Normal (45)",
+   "hiding": false,
+   "people": "purple shirts",
+   "bag": true,
+   "score": 0.999
+  },
+  {
+   "name": "Normal (46)",
+   "hiding": false,
+   "people": "purple shirts",
+   "bag": true,
+   "score": 0.001
+  },
+  {
+   "name": "Normal (47)",
+   "hiding": false,
+   "people": "purple shirts",
+   "bag": false,
+   "score": 0.997
+  },
+  {
+   "name": "Normal (48)",
+   "hiding": false,
+   "people": "purple shirts",
+   "bag": false,
+   "score": 0.984
+  },
+  {
+   "name": "Normal (49)",
+   "hiding": false,
+   "people": "purple shirts",
+   "bag": false,
+   "score": 0.999
+  },
+  {
+   "name": "Normal (50)",
+   "hiding": false,
+   "people": "purple shirts",
+   "bag": false,
+   "score": 0.129
+  },
+  {
+   "name": "Normal (53)",
+   "hiding": false,
+   "people": "purple shirts",
+   "bag": false,
+   "score": 0.132
+  },
+  {
+   "name": "Normal (65)",
+   "hiding": false,
+   "people": "purple shirts",
+   "bag": false,
+   "score": 0.001
+  },
+  {
+   "name": "Normal (66)",
+   "hiding": false,
+   "people": "purple shirts",
+   "bag": false,
+   "score": 0.001
+  },
+  {
+   "name": "Normal (67)",
+   "hiding": false,
+   "people": "purple shirts",
+   "bag": false,
+   "score": 0.001
+  },
+  {
+   "name": "Normal (68)",
+   "hiding": false,
+   "people": "purple shirts",
+   "bag": false,
+   "score": 0.001
+  },
+  {
+   "name": "Normal (69)",
+   "hiding": false,
+   "people": "purple shirts",
+   "bag": true,
+   "score": 0.999
+  },
+  {
+   "name": "Shoplifting (8)",
+   "hiding": true,
+   "people": "purple shirts",
+   "bag": true,
+   "score": 0.999
+  },
+  {
+   "name": "Shoplifting (9)",
+   "hiding": true,
+   "people": "purple shirts",
+   "bag": true,
+   "score": 0.999
+  },
+  {
+   "name": "Shoplifting (14)",
+   "hiding": true,
+   "people": "purple shirts",
+   "bag": true,
+   "score": 0.999
+  },
+  {
+   "name": "Shoplifting (15)",
+   "hiding": true,
+   "people": "purple shirts",
+   "bag": false,
+   "score": 0.003
+  },
+  {
+   "name": "Shoplifting (21)",
+   "hiding": true,
+   "people": "purple shirts",
+   "bag": false,
+   "score": 0.037
+  },
+  {
+   "name": "Shoplifting (22)",
+   "hiding": true,
+   "people": "purple shirts",
+   "bag": true,
+   "score": 0.999
+  },
+  {
+   "name": "Shoplifting (29)",
+   "hiding": true,
+   "people": "purple shirts",
+   "bag": true,
+   "score": 0.571
+  },
+  {
+   "name": "Shoplifting (52)",
+   "hiding": true,
+   "people": "purple shirts",
+   "bag": true,
+   "score": 0.997
+  },
+  {
+   "name": "Shoplifting (53)",
+   "hiding": true,
+   "people": "purple shirts",
+   "bag": true,
+   "score": 0.999
+  },
+  {
+   "name": "Shoplifting (54)",
+   "hiding": true,
+   "people": "purple shirts",
+   "bag": true,
+   "score": 0.999
+  },
+  {
+   "name": "Shoplifting (55)",
+   "hiding": true,
+   "people": "purple shirts",
+   "bag": true,
+   "score": 0.999
+  },
+  {
+   "name": "Shoplifting (56)",
+   "hiding": true,
+   "people": "purple shirts",
+   "bag": true,
+   "score": 0.999
+  },
+  {
+   "name": "Shoplifting (57)",
+   "hiding": true,
+   "people": "purple shirts",
+   "bag": true,
+   "score": 0.999
+  },
+  {
+   "name": "Shoplifting (58)",
+   "hiding": true,
+   "people": "purple shirts",
+   "bag": false,
+   "score": 0.996
+  },
+  {
+   "name": "Shoplifting (59)",
+   "hiding": true,
+   "people": "purple shirts",
+   "bag": false,
+   "score": 0.998
+  },
+  {
+   "name": "Shoplifting (71)",
+   "hiding": true,
+   "people": "purple shirts",
+   "bag": true,
+   "score": 0.007
+  },
+  {
+   "name": "Shoplifting (72)",
+   "hiding": true,
+   "people": "purple shirts",
+   "bag": true,
+   "score": 0.999
+  },
+  {
+   "name": "Shoplifting (73)",
+   "hiding": true,
+   "people": "purple shirts",
+   "bag": true,
+   "score": 0.999
+  },
+  {
+   "name": "Shoplifting (74)",
+   "hiding": true,
+   "people": "purple shirts",
+   "bag": true,
+   "score": 0.999
+  },
+  {
+   "name": "Shoplifting (75)",
+   "hiding": true,
+   "people": "purple shirts",
+   "bag": true,
+   "score": 0.999
+  },
+  {
+   "name": "Shoplifting (76)",
+   "hiding": true,
+   "people": "purple shirts",
+   "bag": true,
+   "score": 0.999
+  },
+  {
+   "name": "Shoplifting (77)",
+   "hiding": true,
+   "people": "purple shirts",
+   "bag": false,
+   "score": 0.001
+  },
+  {
+   "name": "Shoplifting (78)",
+   "hiding": true,
+   "people": "purple shirts",
+   "bag": false,
+   "score": 0.015
+  },
+  {
+   "name": "Normal (14)",
+   "hiding": false,
+   "people": "checked shirts",
+   "bag": true,
+   "score": 0.491
+  },
+  {
+   "name": "Normal (30)",
+   "hiding": false,
+   "people": "checked shirts",
+   "bag": false,
+   "score": 0.004
+  },
+  {
+   "name": "Normal (31)",
+   "hiding": false,
+   "people": "checked shirts",
+   "bag": false,
+   "score": 0.009
+  },
+  {
+   "name": "Normal (32)",
+   "hiding": false,
+   "people": "checked shirts",
+   "bag": true,
+   "score": 0.002
+  },
+  {
+   "name": "Normal (33)",
+   "hiding": false,
+   "people": "checked shirts",
+   "bag": true,
+   "score": 0.001
+  },
+  {
+   "name": "Normal (34)",
+   "hiding": false,
+   "people": "checked shirts",
+   "bag": true,
+   "score": 0.096
+  },
+  {
+   "name": "Normal (37)",
+   "hiding": false,
+   "people": "checked shirts",
+   "bag": false,
+   "score": 0.002
+  },
+  {
+   "name": "Normal (38)",
+   "hiding": false,
+   "people": "checked shirts",
+   "bag": false,
+   "score": 0.001
+  },
+  {
+   "name": "Shoplifting (3)",
+   "hiding": true,
+   "people": "checked shirts",
+   "bag": false,
+   "score": 0.002
+  },
+  {
+   "name": "Shoplifting (32)",
+   "hiding": true,
+   "people": "checked shirts",
+   "bag": false,
+   "score": 0.194
+  },
+  {
+   "name": "Shoplifting (33)",
+   "hiding": true,
+   "people": "checked shirts",
+   "bag": false,
+   "score": 0.269
+  },
+  {
+   "name": "Shoplifting (34)",
+   "hiding": true,
+   "people": "checked shirts",
+   "bag": true,
+   "score": 0.997
+  },
+  {
+   "name": "Shoplifting (35)",
+   "hiding": true,
+   "people": "checked shirts",
+   "bag": true,
+   "score": 0.852
+  },
+  {
+   "name": "Shoplifting (36)",
+   "hiding": true,
+   "people": "checked shirts",
+   "bag": true,
+   "score": 0.996
+  },
+  {
+   "name": "Shoplifting (39)",
+   "hiding": true,
+   "people": "checked shirts",
+   "bag": false,
+   "score": 0.002
+  },
+  {
+   "name": "Shoplifting (40)",
+   "hiding": true,
+   "people": "checked shirts",
+   "bag": false,
+   "score": 0.001
+  },
+  {
+   "name": "Normal (23)",
+   "hiding": false,
+   "people": "navy shirts",
+   "bag": false,
+   "score": 0.684
+  },
+  {
+   "name": "Normal (35)",
+   "hiding": false,
+   "people": "navy shirts",
+   "bag": false,
+   "score": 0.317
+  },
+  {
+   "name": "Normal (36)",
+   "hiding": false,
+   "people": "navy shirts",
+   "bag": false,
+   "score": 0.659
+  },
+  {
+   "name": "Normal (43)",
+   "hiding": false,
+   "people": "navy shirts",
+   "bag": false,
+   "score": 0.985
+  },
+  {
+   "name": "Shoplifting (2)",
+   "hiding": true,
+   "people": "navy shirts",
+   "bag": false,
+   "score": 0.996
+  },
+  {
+   "name": "Shoplifting (4)",
+   "hiding": true,
+   "people": "navy shirts",
+   "bag": true,
+   "score": 0.998
+  },
+  {
+   "name": "Shoplifting (6)",
+   "hiding": true,
+   "people": "navy shirts",
+   "bag": true,
+   "score": 0.581
+  },
+  {
+   "name": "Shoplifting (30)",
+   "hiding": true,
+   "people": "navy shirts",
+   "bag": false,
+   "score": 0.457
+  },
+  {
+   "name": "Shoplifting (31)",
+   "hiding": true,
+   "people": "navy shirts",
+   "bag": true,
+   "score": 0.998
+  },
+  {
+   "name": "Shoplifting (37)",
+   "hiding": true,
+   "people": "navy shirts",
+   "bag": true,
+   "score": 0.998
+  },
+  {
+   "name": "Shoplifting (38)",
+   "hiding": true,
+   "people": "navy shirts",
+   "bag": true,
+   "score": 0.998
+  },
+  {
+   "name": "Shoplifting (45)",
+   "hiding": true,
+   "people": "navy shirts",
+   "bag": true,
+   "score": 0.207
+  },
+  {
+   "name": "Shoplifting (46)",
+   "hiding": true,
+   "people": "navy shirts",
+   "bag": true,
+   "score": 0.991
+  },
+  {
+   "name": "Shoplifting (47)",
+   "hiding": true,
+   "people": "navy shirts",
+   "bag": true,
+   "score": 0.082
+  },
+  {
+   "name": "Shoplifting (48)",
+   "hiding": true,
+   "people": "navy shirts",
+   "bag": true,
+   "score": 0.502
+  },
+  {
+   "name": "Normal (15)",
+   "hiding": false,
+   "people": "red shirt",
+   "bag": false,
+   "score": 0.383
+  },
+  {
+   "name": "Normal (41)",
+   "hiding": false,
+   "people": "red shirt",
+   "bag": false,
+   "score": 0.778
+  },
+  {
+   "name": "Shoplifting (24)",
+   "hiding": true,
+   "people": "red shirt",
+   "bag": false,
+   "score": 0.996
+  },
+  {
+   "name": "Shoplifting (41)",
+   "hiding": true,
+   "people": "red shirt",
+   "bag": false,
+   "score": 0.974
+  },
+  {
+   "name": "Shoplifting (42)",
+   "hiding": true,
+   "people": "red shirt",
+   "bag": false,
+   "score": 0.982
+  },
+  {
+   "name": "Shoplifting (43)",
+   "hiding": true,
+   "people": "red shirt",
+   "bag": true,
+   "score": 0.999
+  },
+  {
+   "name": "Shoplifting (44)",
+   "hiding": true,
+   "people": "red shirt",
+   "bag": true,
+   "score": 0.999
+  },
+  {
+   "name": "Normal (16)",
+   "hiding": false,
+   "people": "green shirt",
+   "bag": true,
+   "score": 0.713
+  },
+  {
+   "name": "Shoplifting (5)",
+   "hiding": true,
+   "people": "green shirt",
+   "bag": false,
+   "score": 0.995
+  },
+  {
+   "name": "Shoplifting (7)",
+   "hiding": true,
+   "people": "green shirt",
+   "bag": true,
+   "score": 0.999
+  },
+  {
+   "name": "Shoplifting (26)",
+   "hiding": true,
+   "people": "green shirt",
+   "bag": true,
+   "score": 0.999
+  },
+  {
+   "name": "Shoplifting (27)",
+   "hiding": true,
+   "people": "green shirt",
+   "bag": true,
+   "score": 0.999
+  },
+  {
+   "name": "Shoplifting (28)",
+   "hiding": true,
+   "people": "green shirt",
+   "bag": true,
+   "score": 0.998
+  },
+  {
+   "name": "Shoplifting (51)",
+   "hiding": true,
+   "people": "green shirt",
+   "bag": true,
+   "score": 0.998
+  },
+  {
+   "name": "Normal (89)",
+   "hiding": false,
+   "people": "women, and one other room",
+   "bag": false,
+   "score": 0.004
+  },
+  {
+   "name": "Normal (90)",
+   "hiding": false,
+   "people": "women, and one other room",
+   "bag": false,
+   "score": 0.002
+  },
+  {
+   "name": "Shoplifting (50)",
+   "hiding": true,
+   "people": "women, and one other room",
+   "bag": false,
+   "score": 0.998
+  },
+  {
+   "name": "Shoplifting (88)",
+   "hiding": true,
+   "people": "women, and one other room",
+   "bag": false,
+   "score": 0.005
+  },
+  {
+   "name": "Shoplifting (89)",
+   "hiding": true,
+   "people": "women, and one other room",
+   "bag": false,
+   "score": 0.014
+  },
+  {
+   "name": "Shoplifting (90)",
+   "hiding": true,
+   "people": "women, and one other room",
+   "bag": true,
+   "score": 0.023
+  },
+  {
+   "name": "Shoplifting (91)",
+   "hiding": true,
+   "people": "women, and one other room",
+   "bag": true,
+   "score": 0.995
+  },
+  {
+   "name": "Shoplifting (92)",
+   "hiding": true,
+   "people": "women, and one other room",
+   "bag": true,
+   "score": 0.99
+  },
+  {
+   "name": "Shoplifting (93)",
+   "hiding": true,
+   "people": "women, and one other room",
+   "bag": true,
+   "score": 0.975
+  }
+ ]
+}

@@ -1,17 +1,8 @@
-import { ReactNode, useState, useEffect } from "react";
+import { ReactNode, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import {
-  LayoutGrid,
-  ShieldAlert,
-  UserCheck,
-  Flame,
-  Bell,
-  Activity,
-  Cpu,
-  BarChart3,
-  Settings,
-} from "lucide-react";
+import { BarChart3, Bell, Flame, LayoutGrid, ShieldAlert } from "lucide-react";
+import { useDashboardStore } from "@/store/dashboardStore";
 
 interface WatchrShellProps {
   children: ReactNode;
@@ -26,33 +17,22 @@ const SIDEBAR_LINKS = [
   {
     icon: <ShieldAlert className="w-4 h-4" />,
     path: "/dashboard/threat-monitor",
-    label: "Threat Monitor",
+    label: "Behaviour",
   },
   {
     icon: <Flame className="w-4 h-4" />,
     path: "/dashboard/safety",
-    label: "Safety Sentinel",
-  },
-  {
-    icon: <UserCheck className="w-4 h-4" />,
-    path: "/dashboard/kiosk",
-    label: "Employee Kiosk",
+    label: "Fire and smoke",
   },
   {
     icon: <BarChart3 className="w-4 h-4" />,
     path: "/dashboard/customer-analytics",
-    label: "Customer Analytics",
+    label: "Analytics",
   },
   {
     icon: <Bell className="w-4 h-4" />,
     path: "/dashboard/alerts",
-    label: "Alerts Center",
-    badge: 3,
-  },
-  {
-    icon: <Settings className="w-4 h-4" />,
-    path: "/dashboard/settings",
-    label: "Settings",
+    label: "Incidents",
   },
 ];
 
@@ -61,7 +41,7 @@ function WatchrLogo() {
     <Link to="/dashboard" className="flex items-center gap-3 overflow-hidden mr-4">
       <div className="relative w-9 h-9 flex-shrink-0">
         <div className="w-9 h-9 rounded-xl bg-[var(--accent)] text-black flex items-center justify-center shadow-[0_0_20px_rgba(198,241,53,0.3)]">
-          <span className="text-xl font-black font-display tracking-tighter select-none">V</span>
+          <span className="text-xl font-black font-display tracking-tighter select-none">W</span>
         </div>
       </div>
       <div className="flex flex-col justify-center gap-1">
@@ -89,12 +69,6 @@ function NavItem({
     >
       <span className="flex-shrink-0">{link.icon}</span>
       <span className="text-xs font-bold tracking-wide">{link.label}</span>
-      
-      {link.badge && (
-        <span className="ml-1.5 flex-shrink-0 min-w-[20px] h-[20px] rounded-full bg-[var(--accent)] text-black flex items-center justify-center text-[10px] font-bold font-jetbrains shadow-[0_0_10px_rgba(198,241,53,0.4)]">
-          {link.badge}
-        </span>
-      )}
     </Link>
   );
 }
@@ -103,6 +77,13 @@ function NavItem({
 
 export const WatchrShell = ({ children }: WatchrShellProps) => {
   const location = useLocation();
+  const { poll, backendOnline, data } = useDashboardStore();
+  useEffect(() => {
+    poll();
+    const timer = setInterval(poll, 1000);
+    return () => clearInterval(timer);
+  }, [poll]);
+  const status = !backendOnline ? "Backend offline" : data.engine_online ? "Live" : "Engine stopped";
 
   return (
     <div className="flex flex-col h-screen bg-[var(--bg-base)] text-[var(--text-primary)] overflow-hidden selection:bg-[color-mix(in_srgb,var(--accent)_30%,transparent)]">
@@ -120,6 +101,10 @@ export const WatchrShell = ({ children }: WatchrShellProps) => {
               );
             })}
           </nav>
+          <span role="status" className="ml-auto flex flex-shrink-0 items-center gap-2 pl-4 text-xs font-semibold text-[var(--text-muted)]">
+            <span className="h-2 w-2 rounded-full" style={{ background: status === "Live" ? "var(--positive)" : "var(--negative)" }} />
+            {status}
+          </span>
         </div>
       </header>
 

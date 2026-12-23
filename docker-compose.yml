@@ -1,30 +1,14 @@
-version: '3.8'
-
+# Backend and dashboard only. Run the AI engine on the computer itself, because it
+# needs the webcam and GPU:  python ai-engine/main.py
 services:
   backend:
-    build: 
-      context: ./backend
-    container_name: watchr-backend
-    ports:
-      - "5050:5050"
+    build: ./backend
+    ports: ["127.0.0.1:5050:5050"]
     environment:
-      - PORT=5050
+      HOST: 0.0.0.0
     volumes:
-      - ./backend:/app
-    command: python app.py
-
+      - ./ai-engine/evidence:/ai-engine/evidence:ro   # incident clips
   frontend:
-    build:
-      context: ./frontend
-    container_name: watchr-frontend
-    ports:
-      - "8080:8080"
-    volumes:
-      - ./frontend:/app
-      - /app/node_modules
-    environment:
-      - VITE_API_URL=http://localhost:5050
-    command: npm run dev
-
-  # Note: The AI Engine (ai-engine/) is designed to run natively to access GPUs,
-  # Webcams, and OpenCV UI. Start it manually via `start_watchr.bat` or `python ai-engine/main.py`.
+    build: ./frontend
+    ports: ["127.0.0.1:8080:8080"]
+    command: npm run dev -- --host 0.0.0.0

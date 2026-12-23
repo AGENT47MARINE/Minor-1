@@ -10,30 +10,14 @@ logger = logging.getLogger(__name__)
 
 class FireDetector:
     """
-    Enterprise Multi-Layer Fire & Smoke Early Warning System.
-    
-    ARCHITECTURE:
-        PRIMARY MODE (if fire model exists on disk):
-            YOLOv8 Fire Model — neural network trained on real fire/smoke textures.
-            Eliminates false positives from neon signs, ambulance lights, orange clothing.
-        
-        FALLBACK MODE (default):
-            7-Layer Mathematical Engine — the proven heuristic cascade:
-            
-            Layer 1 - FLAME COLOR:         HSV color filtering for flame-orange/red hues
-            Layer 2 - MOTION FLICKER:      Frame-to-frame pixel intensity oscillation
-            Layer 3 - SMOKE DETECTION:     Low-saturation gray/white haze analysis
-            Layer 4 - EDGE TURBULENCE:     Real fire has chaotic, fractal edge boundaries.
-                                           Smooth rectangle edges (like shirts) score LOW.
-            Layer 5 - SPATIAL HEATMAP:     Sustained spatial accumulator requiring continuous heat
-            Layer 6 - BRIGHTNESS BLOOM:    Fire causes localized overexposure (brightness spike)
-            Layer 7 - TEMPORAL CONSENSUS:  Rolling window requiring N/M frames to confirm
-    
-    ADDITIONS OVER ORIGINAL:
-        - Alert cooldown (prevents spam: max 1 alert per 5 seconds at 30fps)
-        - YOLO fire model as optional primary override
-        - Structured output with fire_regions / smoke_regions for dashboard
-        - should_alert() method for backend integration
+    Looks for fire and smoke.
+
+    Default: hand-tuned colour, flicker, edge and brightness rules. This is not a
+    trained model, its accuracy has not been measured, and moving orange or grey
+    objects can trigger it. Treat a result as "check the camera".
+
+    If a trained YOLO fire model is saved as ai-engine/fire_yolov8n.pt it is used
+    instead of the rules.
     """
     
     def __init__(self, confidence_threshold=0.65, temporal_window=15, temporal_min=7,
@@ -78,17 +62,6 @@ class FireDetector:
         self.smoke_history = deque(maxlen=15)
         self.smoke_confirmed = False
         
-        # ===== EVIDENCE CAPTURE STATE =====
-        self.recording = False
-        self.video_writer = None
-        self.record_start_time = None
-        self.evidence_dir = os.path.join(os.path.dirname(__file__), "evidence", "fire")
-        os.makedirs(self.evidence_dir, exist_ok=True)
-        self.latest_evidence_path = None
-        
-        # TIME MACHINE BUFFER: Keep 10 seconds of history (assumes ~15 FPS => 150 frames)
-        self.frame_buffer = deque(maxlen=150)
-        
         # ===== STATE =====
         self.frame_count = 0
         self.prev_gray = None
@@ -100,7 +73,7 @@ class FireDetector:
         
         # ===== OPTIONAL YOLO FIRE MODEL (NEW — ML override) =====
         self.fire_model = None
-        self.backend = "7layer_heuristic"
+        self.backend = "rules"
         self._try_load_fire_model(fire_model_path)
     
     def _try_load_fire_model(self, model_path):
@@ -123,8 +96,7 @@ class FireDetector:
                 except Exception as e:
                     logger.error(f"Failed to load fire model from {path}: {e}")
         
-        logger.info("🔥 Fire detection: Using 7-Layer Mathematical Engine (no ML fire model found)")
-        logger.info("   For >95% accuracy: add a fire_yolov8n.pt model from Roboflow/HuggingFace")
+        logger.info("Fire detection: hand-tuned rules (no trained fire model found)")
 
     def detect_fire(self, frame, prev_frame):
         """
@@ -191,10 +163,7 @@ class FireDetector:
     
     def _detect_with_7layer(self, frame, prev_frame):
         """
-        The proven 7-Layer Mathematical Fire Engine.
-        
-        This is the EXACT mathematical logic from the original bouncer branch,
-        preserved line-for-line, with structured output format added.
+        Adds up the hand-tuned colour, flicker, smoke and edge cues.
         """
         if prev_frame is None:
             self.history.append(0.0)
@@ -364,29 +333,6 @@ class FireDetector:
             # =============================================
             self.fire_confirmed = confidence >= self.confidence_threshold
             
-            # =============================================
-            # DEBUG VISUALIZATION
-            # =============================================
-            debug = np.zeros((h, w, 3), dtype=np.uint8)
-            
-            heatmap_norm = cv2.normalize(self.heatmap, None, 0, 255, cv2.NORM_MINMAX, dtype=cv2.CV_8U)
-            heatmap_color = cv2.applyColorMap(heatmap_norm, cv2.COLORMAP_HOT)
-            debug = cv2.addWeighted(debug, 0.3, heatmap_color, 0.7, 0)
-            
-            smoke_contours, _ = cv2.findContours(smoke_binary, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
-            cv2.drawContours(debug, smoke_contours, -1, (255, 150, 0), 2)
-            
-            color = (0, 0, 255) if self.fire_confirmed else ((0, 200, 255) if self.smoke_confirmed else (0, 255, 0))
-            status = "FIRE!" if self.fire_confirmed else ("SMOKE WARNING" if self.smoke_confirmed else "CLEAR")
-            cv2.putText(debug, f"Status: {status}", (10, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.8, color, 2)
-            cv2.putText(debug, f"Confidence: {confidence*100:.1f}%", (10, 60), cv2.FONT_HERSHEY_SIMPLEX, 0.7, color, 2)
-            cv2.putText(debug, f"Flame: {flame_pixels}px | Flicker: {flicker_pixels}px", (10, 90),
-                        cv2.FONT_HERSHEY_SIMPLEX, 0.5, (200, 200, 200), 1)
-            cv2.putText(debug, f"Smoke: {smoke_pixels}px | Bloom: {bloom_pixels}px", (10, 115),
-                        cv2.FONT_HERSHEY_SIMPLEX, 0.5, (200, 200, 200), 1)
-            
-            cv2.imshow("Fire & Smoke Sentinel", debug)
-            
             return {
                 "fire": bool(self.fire_confirmed),
                 "smoke": bool(self.smoke_confirmed),
@@ -414,68 +360,3 @@ class FireDetector:
             return False
         self.last_fire_alert_frame = self.frame_count
         return True
-
-    def buffer_frame(self, frame):
-        """Store historical frames for retrospective recording."""
-        if not getattr(self, 'recording', False):
-            self.frame_buffer.append(frame.copy())
-            
-    def start_evidence_recording(self, frame, fps=15):
-        import time, cv2
-        if self.recording: return
-        
-        timestamp = time.strftime("%Y%m%d_%H%M%S")
-        self.latest_evidence_path = os.path.join(self.evidence_dir, f"fire_evidence_{timestamp}.mp4")
-        
-        h, w = frame.shape[:2]
-        fourcc = cv2.VideoWriter_fourcc(*'mp4v')
-        self.video_writer = cv2.VideoWriter(self.latest_evidence_path, fourcc, fps, (w, h))
-        self.recording = True
-        self.record_start_time = time.time()
-        
-        while self.frame_buffer:
-            hist_frame = self.frame_buffer.popleft()
-            self.video_writer.write(hist_frame)
-    
-    def record_frame(self, frame):
-        import time
-        if not getattr(self, 'recording', False) or getattr(self, 'video_writer', None) is None: return False
-        self.video_writer.write(frame)
-        if time.time() - getattr(self, 'record_start_time', time.time()) >= 30:
-            self.stop_evidence_recording()
-            return False
-        return True
-
-    def stop_evidence_recording(self):
-        self.recording = False
-        if getattr(self, 'video_writer', None):
-            self.video_writer.release()
-            self.video_writer = None
-
-if __name__ == "__main__":
-    logger.info("=== FIRE & SMOKE SENTINEL SELF-TEST ===")
-    detector = FireDetector(confidence_threshold=0.45)
-    logger.info(f"Backend: {detector.backend}")
-    
-    cap = cv2.VideoCapture(0)
-    prev = None
-    
-    while True:
-        ret, frame = cap.read()
-        if not ret:
-            break
-            
-        result = detector.detect_fire(frame, prev)
-        prev = frame.copy()
-        
-        if result["smoke"]:
-            logger.warning("⚠️ SMOKE EARLY WARNING")
-        if result["fire"]:
-            logger.error(f"🔥 FIRE CONFIRMED | Confidence: {result['confidence']*100:.1f}%")
-        
-        cv2.imshow("Live Feed", frame)
-        if cv2.waitKey(1) & 0xFF == 27:
-            break
-    
-    cap.release()
-    cv2.destroyAllWindows()

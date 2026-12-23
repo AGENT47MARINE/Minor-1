@@ -1,0 +1,13 @@
+{
+ "videos": 163,
+ "hiding": 92,
+ "normal": 71,
+ "found": 81,
+ "missed": 11,
+ "false_alarms": 9,
+ "accuracy": 0.8773006134969326,
+ "recall": 0.8804347826086957,
+ "precision": 0.9,
+ "false_alarm_rate": 0.1267605633802817,
+ "auc": 0.9286589099816289
+}

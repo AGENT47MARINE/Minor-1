@@ -1,151 +1,143 @@
-import cv2
-import numpy as np
-import logging
+"""Video sources (webcam, IP camera, file) and the tiled display."""
+import os
 import threading
 import time
 
-logger = logging.getLogger(__name__)
+import cv2
+import numpy as np
+
+TILE_W, TILE_H = 960, 540
 
 
-class CameraThread:
-    """Independent daemon thread for zero-latency frame ingestion with 5s auto-reconnect."""
-    def __init__(self, src, cam_index, target_width=640, target_height=480):
-        self.src = 0 if src == "0" or src == "" else src
-        self.cam_index = cam_index
-        self.target_width = target_width
-        self.target_height = target_height
-        
-        self.cap = None
-        self.ret = False
-        self.frame = None
-        self.running = True
+class LiveCamera:
+    """Webcam or network stream, read on its own thread so frames are always fresh."""
+
+    is_file = False
+    RECONNECT_SECONDS = 5
+
+    def __init__(self, src):
+        self.src = src
         self.lock = threading.Lock()
-        
-        self.status = "initializing"
-        self.consecutive_failures = 0
-        self.MAX_FAILURES_BEFORE_RECONNECT = 10
-        self.RECONNECT_INTERVAL = 5
-        self.last_reconnect_attempt = 0
-        self.total_reconnects = 0
-        self.frames_delivered = 0
-        
-        self._connect()
-        self.thread = threading.Thread(target=self._update_loop, daemon=True)
+        self.frame = None
+        self.seq = 0
+        self.status = "connecting"
+        self.running = True
+        self.thread = threading.Thread(target=self._loop, daemon=True)
         self.thread.start()
-    
-    def _connect(self):
-        try:
-            if self.cap is not None: self.cap.release()
-            
-            self.cap = cv2.VideoCapture(self.src)
-            if isinstance(self.src, int) or self.src == 0:
-                self.cap.set(cv2.CAP_PROP_FRAME_WIDTH, self.target_width)
-                self.cap.set(cv2.CAP_PROP_FRAME_HEIGHT, self.target_height)
-            
-            if self.cap.isOpened():
-                self.status = "online"
-                self.consecutive_failures = 0
-                logger.info(f"[CAM {self.cam_index}] ✅ Connected successfully")
-                return True
-            else:
-                self.status = "offline"
-                logger.warning(f"[CAM {self.cam_index}] ❌ Failed to open source")
-                return False
-        except Exception as e:
-            self.status = "offline"
-            return False
 
-    def _update_loop(self):
+    def _loop(self):
         while self.running:
-            try:
-                if self.cap is not None and self.cap.isOpened():
-                    ret, frame = self.cap.read()
-                    with self.lock:
-                        self.ret = ret
-                        if ret and frame is not None:
-                            self.frame = frame.copy()
-                            self.consecutive_failures = 0
-                            self.frames_delivered += 1
-                            if self.status != "online": self.status = "online"
-                        else: self.consecutive_failures += 1
-                else:
-                    self.consecutive_failures += 1
-                
-                if self.consecutive_failures >= self.MAX_FAILURES_BEFORE_RECONNECT:
-                    now = time.time()
-                    if now - self.last_reconnect_attempt >= self.RECONNECT_INTERVAL:
-                        self.status = "reconnecting"
-                        self.last_reconnect_attempt = now
-                        self.total_reconnects += 1
-                        if self._connect(): self.consecutive_failures = 0
-                        
-            except Exception as e:
-                self.consecutive_failures += 1
-            time.sleep(0.01)
+            cap = cv2.VideoCapture(self.src)
+            if isinstance(self.src, int):
+                cap.set(cv2.CAP_PROP_FRAME_WIDTH, 1280)
+                cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 720)
+            failures = 0
+            while self.running and cap.isOpened() and failures < 10:
+                ok, frame = cap.read()
+                if not ok:
+                    failures += 1
+                    time.sleep(0.05)
+                    continue
+                failures = 0
+                with self.lock:
+                    self.frame, self.status = frame, "online"
+                    self.seq += 1
+            cap.release()
+            with self.lock:
+                self.frame, self.status = None, "offline"
+            deadline = time.time() + self.RECONNECT_SECONDS
+            while self.running and time.time() < deadline:
+                time.sleep(0.1)
 
     def read(self):
-        with self.lock: return self.ret, self.frame
-    
-    def get_health(self):
-        return {"cam_id": self.cam_index, "status": self.status, 
-                "frames_delivered": self.frames_delivered, "reconnects": self.total_reconnects}
+        with self.lock:
+            return self.frame
 
     def release(self):
         self.running = False
-        if self.cap is not None: self.cap.release()
+        self.thread.join(timeout=2)
 
 
-class MultiCameraManager:
-    """Manages multi-threaded cameras, decouples inference from display, auto-reconnects."""
-    def __init__(self, sources):
-        self.threads = [CameraThread(src, i + 1) for i, src in enumerate(sources)]
-        self.num_cams = len(sources)
-        time.sleep(1.5)
-        
-    def get_individual_frames(self):
-        results = []
-        for t in self.threads:
-            ret, frame = t.read()
-            if ret and frame is not None: frame = cv2.resize(frame, (640, 480))
-            results.append((ret, frame))
-        return results
-    
-    def get_mosaic(self, frame_list=None):
-        if frame_list is None:
-            raw = self.get_individual_frames()
-            frame_list = [f for (_, f) in raw]
-        
-        frames = []
-        for i in range(self.num_cams):
-            if i < len(frame_list) and frame_list[i] is not None:
-                frame = frame_list[i].copy()
-                status = self.threads[i].status if i < len(self.threads) else "unknown"
-                color = (0, 255, 0) if status == "online" else (0, 0, 255)
-                cv2.putText(frame, f"CAM {i+1} [{status.upper()}]", (20, 30),
-                            cv2.FONT_HERSHEY_SIMPLEX, 0.6, color, 2)
-            else:
-                frame = np.zeros((480, 640, 3), dtype=np.uint8)
-                status = self.threads[i].status if i < len(self.threads) else "offline"
-                cv2.putText(frame, f"CAM {i+1} {status.upper()}", (150, 240),
-                            cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0, 0, 255), 2)
-            frames.append(frame)
-        
-        if self.num_cams == 1:
-            return True, frames[0]
-        elif self.num_cams == 2:
-            return True, cv2.hconcat([frames[0], frames[1]])
-        elif self.num_cams == 3:
-            frames.append(np.zeros((480, 640, 3), dtype=np.uint8))
-            top_row = cv2.hconcat([frames[0], frames[1]])
-            bot_row = cv2.hconcat([frames[2], frames[3]])
-            return True, cv2.vconcat([top_row, bot_row])
-        else:
-            top_row = cv2.hconcat([frames[0], frames[1]])
-            bot_row = cv2.hconcat([frames[2], frames[3]])
-            return True, cv2.vconcat([top_row, bot_row])
-    
-    def get_panorama(self): return self.get_mosaic()
-    def get_health_report(self): return [t.get_health() for t in self.threads]
-    def get_online_count(self): return sum(1 for t in self.threads if t.status == "online")
+class VideoFile:
+    """Recorded video: every frame is processed once, in order."""
+
+    is_file = True
+
+    def __init__(self, path, loop=False):
+        self.cap = cv2.VideoCapture(path)
+        if not self.cap.isOpened():
+            raise ValueError(f"Cannot open video file: {path}")
+        self.loop = loop
+        self.fps = self.cap.get(cv2.CAP_PROP_FPS) or 25.0
+        self.status = "online"
+        self.seq = 0
+
+    def read(self):
+        ok, frame = self.cap.read()
+        if not ok and self.loop:
+            self.cap.set(cv2.CAP_PROP_POS_FRAMES, 0)
+            ok, frame = self.cap.read()
+        if not ok:
+            self.status = "ended"
+            return None
+        self.seq += 1
+        return frame
+
     def release(self):
-        for t in self.threads: t.release()
+        self.cap.release()
+
+
+def open_source(src, loop=False):
+    src = str(src).strip()
+    if src.isdigit():
+        return LiveCamera(int(src))
+    if "://" in src:
+        return LiveCamera(src)
+    if not os.path.exists(src):
+        raise ValueError(f"Video file not found: {src}")
+    return VideoFile(src, loop)
+
+
+def fit_to_tile(frame):
+    """Resize without changing the aspect ratio. Returns (tile, scale, pad_x, pad_y)."""
+    h, w = frame.shape[:2]
+    scale = min(TILE_W / w, TILE_H / h)
+    new_w, new_h = round(w * scale), round(h * scale)
+    pad_x, pad_y = (TILE_W - new_w) // 2, (TILE_H - new_h) // 2
+    tile = np.zeros((TILE_H, TILE_W, 3), dtype=np.uint8)
+    tile[pad_y:pad_y + new_h, pad_x:pad_x + new_w] = cv2.resize(frame, (new_w, new_h))
+    return tile, scale, pad_x, pad_y
+
+
+def tile_origin(cam_index):
+    return (cam_index % 2) * TILE_W, (cam_index // 2) * TILE_H
+
+
+def compose(frames):
+    """Build the mosaic. A camera keeps its own tile even when another is offline.
+
+    Returns (mosaic, transforms); transforms[i] = (scale, offset_x, offset_y),
+    or None when camera i has no frame.
+    """
+    cols = 1 if len(frames) == 1 else 2
+    rows = (len(frames) + cols - 1) // cols
+    mosaic = np.zeros((rows * TILE_H, cols * TILE_W, 3), dtype=np.uint8)
+    transforms = []
+    for i, frame in enumerate(frames):
+        ox, oy = tile_origin(i)
+        if frame is None:
+            cv2.putText(mosaic, f"CAM {i + 1} OFFLINE", (ox + 330, oy + TILE_H // 2),
+                        cv2.FONT_HERSHEY_SIMPLEX, 1.0, (0, 0, 255), 2, cv2.LINE_AA)
+            transforms.append(None)
+            continue
+        tile, scale, px, py = fit_to_tile(frame)
+        mosaic[oy:oy + TILE_H, ox:ox + TILE_W] = tile
+        transforms.append((scale, ox + px, oy + py))
+    return mosaic, transforms
+
+
+def to_mosaic(box, transform):
+    scale, ox, oy = transform
+    x1, y1, x2, y2 = box[:4]
+    return [round(x1 * scale + ox), round(y1 * scale + oy),
+            round(x2 * scale + ox), round(y2 * scale + oy), round(box[4], 3)]

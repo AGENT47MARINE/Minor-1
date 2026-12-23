@@ -1,38 +1,27 @@
+import logging
+
 from flask import Flask, jsonify
 from flask_cors import CORS
-from config import Config
 
-# Blueprints
-from routes.detect import detect_bp
-from routes.status import status_bp
-from routes.logs import logs_bp
-from routes.customers import customers_bp
-from routes.analytics import analytics_bp
+from config import Config
+from routes.live import live_bp
+
 
 def create_app():
     app = Flask(__name__)
-    CORS(app)
-    
-    app.config.from_object(Config)
-    
-    # Registering endpoints with `/api` prefix
-    app.register_blueprint(detect_bp, url_prefix='/api')
-    app.register_blueprint(status_bp, url_prefix='/api')
-    app.register_blueprint(logs_bp, url_prefix='/api')
-    app.register_blueprint(customers_bp, url_prefix='/api')
-    app.register_blueprint(analytics_bp, url_prefix='/api')
-    
-    @app.errorhandler(404)
-    def resource_not_found(e):
-        return jsonify(error=str(e)), 404
-        
-    @app.route("/")
+    # Only the local dashboard may read the camera video.
+    CORS(app, origins=[r"http://localhost:\d+", r"http://127\.0\.0\.1:\d+"])
+    app.register_blueprint(live_bp, url_prefix="/api")
+
+    @app.get("/")
     def index():
-        return jsonify({"status": "Watchr AI Backend is running in secure mode."})
-        
+        return jsonify(status="Watchr backend is running")
+
     return app
 
+
 if __name__ == "__main__":
-    app = create_app()
-    print(f"Starting Hackathon Backend Server on Port {Config.PORT}")
-    app.run(host="0.0.0.0", port=Config.PORT, debug=Config.DEBUG)
+    logging.basicConfig(level=logging.INFO, format="%(message)s")
+    logging.getLogger("werkzeug").setLevel(logging.WARNING)
+    print(f"Watchr backend: http://localhost:{Config.PORT}")
+    create_app().run(host=Config.HOST, port=Config.PORT, threaded=True)

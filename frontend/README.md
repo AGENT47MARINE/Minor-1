@@ -1,24 +1,13 @@
-# Welcome to Watchr — VisionIQ Dashboard
+# Dashboard
 
-## Project info
+React, Vite, Tailwind CSS and Recharts. It asks the backend for new data every second.
 
-Built with: Vite, TypeScript, React, shadcn-ui, Tailwind CSS, Framer Motion, Recharts.
+| Page | File in `src/pages/watchr` |
+|---|---|
+| Overview | `LiveCanvas.tsx` |
+| Behaviour | `ThreatMonitor.tsx` |
+| Fire and smoke | `SafetySentinel.tsx` |
+| Analytics | `CustomerAnalytics.tsx` |
+| Incidents | `AlertsCenter.tsx` |
 
-## How to run locally
-
-```sh
-# Install dependencies
-npm install
-
-# Start the dev server (http://localhost:8080)
-npm run dev
-```
-
-## Tech Stack
-
-- **Framework**: React 18 + Vite 7
-- **Styling**: Tailwind CSS + shadcn/ui
-- **Animation**: Framer Motion
-- **Charts**: Recharts
-- **Icons**: Lucide React
-- **Routing**: React Router v6
+Run `npm ci` once, then `npm run dev`, and open http://localhost:8080.

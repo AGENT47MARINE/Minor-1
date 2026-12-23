@@ -94,7 +94,7 @@ export function KpiCard({
       </div>
 
       {/* Hero Value */}
-      <div className={cn("kpi-value", accent && "text-black")}>
+      <div className="kpi-value" style={accent ? { color: "#000" } : undefined}>
         {value}
       </div>
 

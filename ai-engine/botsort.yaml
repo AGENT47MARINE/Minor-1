@@ -1,0 +1,14 @@
+# BoT-SORT settings for fixed CCTV cameras.
+# A new ID needs a confident detection; an existing ID may be continued by a weaker one.
+tracker_type: botsort
+track_high_thresh: 0.5
+track_low_thresh: 0.1
+new_track_thresh: 0.5
+track_buffer: 45
+match_thresh: 0.8
+fuse_score: True
+gmc_method: none        # cameras do not move
+proximity_thresh: 0.5
+appearance_thresh: 0.25
+with_reid: False
+model: auto

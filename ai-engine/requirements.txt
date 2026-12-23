@@ -1,4 +1,5 @@
+ultralytics>=8.3.150
 opencv-python
-ultralytics==8.2.103
-numpy<2.0
+numpy<2.3
+lap
 requests
