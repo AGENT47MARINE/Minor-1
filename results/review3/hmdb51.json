@@ -1,0 +1,42 @@
+{
+ "clips": 840,
+ "clips with a person in view": 806,
+ "eating": {
+  "clips": 59,
+  "AUC against all other actions": 0.8850997209175686,
+  "AUC against each action": {
+   "throw": 0.939,
+   "drink": 0.777,
+   "smoke": 0.775,
+   "pick": 0.87,
+   "pour": 0.909,
+   "brush_hair": 0.93,
+   "talk": 0.886,
+   "walk": 0.948,
+   "stand": 0.884,
+   "sit": 0.854,
+   "turn": 0.929,
+   "wave": 0.933,
+   "shake_hands": 0.885
+  }
+ },
+ "throwing": {
+  "clips": 52,
+  "AUC against all other actions": 0.856636400734544,
+  "AUC against each action": {
+   "eat": 0.955,
+   "drink": 0.988,
+   "smoke": 0.923,
+   "pick": 0.641,
+   "pour": 0.981,
+   "brush_hair": 0.549,
+   "talk": 0.964,
+   "walk": 0.897,
+   "stand": 0.816,
+   "sit": 0.87,
+   "turn": 0.902,
+   "wave": 0.767,
+   "shake_hands": 0.859
+  }
+ }
+}

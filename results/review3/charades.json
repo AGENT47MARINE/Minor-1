@@ -1,0 +1,3750 @@
+{
+ "training videos": 1500,
+ "test videos": 360,
+ "test people": 35,
+ "eating": {
+  "training windows": [
+   930,
+   4302
+  ],
+  "penalty": 0.1,
+  "AUC on training people left out": {
+   "0.01": 0.7748912613681297,
+   "0.1": 0.7889973086391409,
+   "1.0": 0.7833014451714946,
+   "10.0": 0.7634019566576105
+  },
+  "video AUC": 0.7469692887931035,
+  "video AUC, 95% range": [
+   0.6809376579876147,
+   0.8256918939976587
+  ],
+  "moment AUC": 0.8111655030071646,
+  "found": [
+   86,
+   128
+  ],
+  "false alarms": [
+   42,
+   232
+  ],
+  "accuracy": 0.7666666666666667,
+  "balanced accuracy": 0.7454202586206897,
+  "never in view long enough": 51,
+  "only videos with the person in view long enough": {
+   "found": [
+    86,
+    110
+   ],
+   "false alarms": [
+    42,
+    199
+   ]
+  },
+  "only videos the live engine would judge": {
+   "found": [
+    59,
+    70
+   ],
+   "false alarms": [
+    30,
+    130
+   ]
+  },
+  "alarms by content, videos without this action": {
+   "drinking": [
+    18,
+    35
+   ],
+   "holding or taking food": [
+    9,
+    23
+   ],
+   "throwing": [
+    15,
+    112
+   ],
+   "small item thrown": [
+    15,
+    112
+   ]
+  },
+  "found, small item thrown": null,
+  "videos": [
+   {
+    "name": "50EBU",
+    "true": true,
+    "margin": 0.509
+   },
+   {
+    "name": "STHIK",
+    "true": true,
+    "margin": null
+   },
+   {
+    "name": "0N4KN",
+    "true": true,
+    "margin": -2.088
+   },
+   {
+    "name": "9MNZ5",
+    "true": true,
+    "margin": 1.277
+   },
+   {
+    "name": "JSIRZ",
+    "true": true,
+    "margin": 0.578
+   },
+   {
+    "name": "CSHTJ",
+    "true": true,
+    "margin": null
+   },
+   {
+    "name": "3OZUX",
+    "true": true,
+    "margin": -0.392
+   },
+   {
+    "name": "KWJ5O",
+    "true": true,
+    "margin": 2.264
+   },
+   {
+    "name": "SH20Q",
+    "true": true,
+    "margin": -0.24
+   },
+   {
+    "name": "999BP",
+    "true": true,
+    "margin": 0.257
+   },
+   {
+    "name": "44PFW",
+    "true": true,
+    "margin": -0.187
+   },
+   {
+    "name": "TQO6O",
+    "true": true,
+    "margin": 1.517
+   },
+   {
+    "name": "LA266",
+    "true": true,
+    "margin": 1.437
+   },
+   {
+    "name": "OU3XH",
+    "true": true,
+    "margin": 1.42
+   },
+   {
+    "name": "1XBU2",
+    "true": true,
+    "margin": 1.133
+   },
+   {
+    "name": "FNBYE",
+    "true": true,
+    "margin": 0.584
+   },
+   {
+    "name": "XMI29",
+    "true": true,
+    "margin": 1.006
+   },
+   {
+    "name": "SLHDI",
+    "true": true,
+    "margin": -0.358
+   },
+   {
+    "name": "SLT0S",
+    "true": true,
+    "margin": 0.016
+   },
+   {
+    "name": "W7EDM",
+    "true": true,
+    "margin": -0.037
+   },
+   {
+    "name": "EEVD3",
+    "true": true,
+    "margin": 1.28
+   },
+   {
+    "name": "7E2AJ",
+    "true": true,
+    "margin": -2.883
+   },
+   {
+    "name": "G71O7",
+    "true": true,
+    "margin": 0.384
+   },
+   {
+    "name": "D4D2T",
+    "true": true,
+    "margin": 0.373
+   },
+   {
+    "name": "OUPCK",
+    "true": true,
+    "margin": null
+   },
+   {
+    "name": "318CP",
+    "true": true,
+    "margin": 0.535
+   },
+   {
+    "name": "120YL",
+    "true": true,
+    "margin": 0.743
+   },
+   {
+    "name": "2U3X0",
+    "true": true,
+    "margin": -1.506
+   },
+   {
+    "name": "SVIXG",
+    "true": true,
+    "margin": null
+   },
+   {
+    "name": "TJJKK",
+    "true": true,
+    "margin": 0.445
+   },
+   {
+    "name": "0WYBK",
+    "true": true,
+    "margin": 0.695
+   },
+   {
+    "name": "F3M1Q",
+    "true": true,
+    "margin": -0.261
+   },
+   {
+    "name": "4ZJXR",
+    "true": true,
+    "margin": null
+   },
+   {
+    "name": "O6DJW",
+    "true": true,
+    "margin": 1.792
+   },
+   {
+    "name": "69R8T",
+    "true": true,
+    "margin": 1.289
+   },
+   {
+    "name": "6U47G",
+    "true": true,
+    "margin": -0.934
+   },
+   {
+    "name": "QUXYH",
+    "true": true,
+    "margin": 0.55
+   },
+   {
+    "name": "1VF27",
+    "true": true,
+    "margin": null
+   },
+   {
+    "name": "3J85M",
+    "true": true,
+    "margin": 1.053
+   },
+   {
+    "name": "JHB0M",
+    "true": true,
+    "margin": 0.319
+   },
+   {
+    "name": "YOCRB",
+    "true": true,
+    "margin": 0.29
+   },
+   {
+    "name": "ICQUJ",
+    "true": true,
+    "margin": null
+   },
+   {
+    "name": "BEJVY",
+    "true": true,
+    "margin": -0.255
+   },
+   {
+    "name": "7XMBM",
+    "true": true,
+    "margin": 0.929
+   },
+   {
+    "name": "DAA3F",
+    "true": true,
+    "margin": 0.896
+   },
+   {
+    "name": "RFH6M",
+    "true": true,
+    "margin": 0.348
+   },
+   {
+    "name": "B6T4P",
+    "true": true,
+    "margin": 1.7
+   },
+   {
+    "name": "DCSYP",
+    "true": true,
+    "margin": null
+   },
+   {
+    "name": "YYLKT",
+    "true": true,
+    "margin": null
+   },
+   {
+    "name": "50E06",
+    "true": true,
+    "margin": 0.119
+   },
+   {
+    "name": "Q6290",
+    "true": true,
+    "margin": 1.965
+   },
+   {
+    "name": "DJVKE",
+    "true": true,
+    "margin": 1.855
+   },
+   {
+    "name": "0PVKV",
+    "true": true,
+    "margin": 1.097
+   },
+   {
+    "name": "G8NEV",
+    "true": true,
+    "margin": 0.424
+   },
+   {
+    "name": "BW2OT",
+    "true": true,
+    "margin": -0.453
+   },
+   {
+    "name": "8Q7ZI",
+    "true": true,
+    "margin": 1.042
+   },
+   {
+    "name": "HXR3Z",
+    "true": true,
+    "margin": 0.896
+   },
+   {
+    "name": "5OV3M",
+    "true": true,
+    "margin": 0.83
+   },
+   {
+    "name": "9FVR3",
+    "true": true,
+    "margin": null
+   },
+   {
+    "name": "W4WQ0",
+    "true": true,
+    "margin": 0.606
+   },
+   {
+    "name": "MOTWW",
+    "true": true,
+    "margin": 1.832
+   },
+   {
+    "name": "M4Z0M",
+    "true": true,
+    "margin": -1.318
+   },
+   {
+    "name": "3Q6N1",
+    "true": true,
+    "margin": -0.483
+   },
+   {
+    "name": "E84XY",
+    "true": true,
+    "margin": 0.466
+   },
+   {
+    "name": "2B577",
+    "true": true,
+    "margin": 0.899
+   },
+   {
+    "name": "3AVAH",
+    "true": true,
+    "margin": 2.271
+   },
+   {
+    "name": "ODD3K",
+    "true": true,
+    "margin": 1.312
+   },
+   {
+    "name": "KMZDA",
+    "true": true,
+    "margin": 1.716
+   },
+   {
+    "name": "MSVWC",
+    "true": true,
+    "margin": 1.23
+   },
+   {
+    "name": "AYZS4",
+    "true": true,
+    "margin": 0.581
+   },
+   {
+    "name": "TDGNE",
+    "true": true,
+    "margin": 0.722
+   },
+   {
+    "name": "3IPI3",
+    "true": true,
+    "margin": 1.163
+   },
+   {
+    "name": "KO2MY",
+    "true": true,
+    "margin": 1.508
+   },
+   {
+    "name": "J662Y",
+    "true": true,
+    "margin": 1.683
+   },
+   {
+    "name": "E5ZF5",
+    "true": true,
+    "margin": 1.09
+   },
+   {
+    "name": "3WMV4",
+    "true": true,
+    "margin": 0.648
+   },
+   {
+    "name": "I7AS7",
+    "true": true,
+    "margin": -0.051
+   },
+   {
+    "name": "V1BX9",
+    "true": true,
+    "margin": 1.604
+   },
+   {
+    "name": "0TDOP",
+    "true": true,
+    "margin": 0.036
+   },
+   {
+    "name": "OGLCO",
+    "true": true,
+    "margin": 1.347
+   },
+   {
+    "name": "LLE9B",
+    "true": true,
+    "margin": -0.892
+   },
+   {
+    "name": "CM6T8",
+    "true": true,
+    "margin": null
+   },
+   {
+    "name": "PN1F2",
+    "true": true,
+    "margin": -0.966
+   },
+   {
+    "name": "UKSCV",
+    "true": true,
+    "margin": null
+   },
+   {
+    "name": "38B3F",
+    "true": true,
+    "margin": -2.342
+   },
+   {
+    "name": "I5OPP",
+    "true": true,
+    "margin": 1.08
+   },
+   {
+    "name": "5C4EK",
+    "true": true,
+    "margin": null
+   },
+   {
+    "name": "VAV4C",
+    "true": true,
+    "margin": 1.865
+   },
+   {
+    "name": "QIT2W",
+    "true": true,
+    "margin": 0.589
+   },
+   {
+    "name": "6CAZU",
+    "true": true,
+    "margin": 1.521
+   },
+   {
+    "name": "U4J2Q",
+    "true": true,
+    "margin": 2.987
+   },
+   {
+    "name": "OIL1V",
+    "true": true,
+    "margin": -1.469
+   },
+   {
+    "name": "HNDA6",
+    "true": true,
+    "margin": 0.106
+   },
+   {
+    "name": "OWRDE",
+    "true": true,
+    "margin": -0.081
+   },
+   {
+    "name": "RX7TC",
+    "true": true,
+    "margin": 0.675
+   },
+   {
+    "name": "UVLL9",
+    "true": true,
+    "margin": null
+   },
+   {
+    "name": "P4SB9",
+    "true": true,
+    "margin": 0.384
+   },
+   {
+    "name": "2NXFV",
+    "true": true,
+    "margin": 0.024
+   },
+   {
+    "name": "HVFXT",
+    "true": true,
+    "margin": 0.891
+   },
+   {
+    "name": "EEGGA",
+    "true": true,
+    "margin": 0.183
+   },
+   {
+    "name": "W65SM",
+    "true": true,
+    "margin": 0.326
+   },
+   {
+    "name": "T7ST5",
+    "true": true,
+    "margin": 1.02
+   },
+   {
+    "name": "J56G6",
+    "true": true,
+    "margin": 0.2
+   },
+   {
+    "name": "TNDT2",
+    "true": true,
+    "margin": -0.405
+   },
+   {
+    "name": "0KTWY",
+    "true": true,
+    "margin": -0.061
+   },
+   {
+    "name": "FG9NT",
+    "true": true,
+    "margin": 0.981
+   },
+   {
+    "name": "ZDWM7",
+    "true": true,
+    "margin": 0.609
+   },
+   {
+    "name": "Q0IHP",
+    "true": true,
+    "margin": 0.803
+   },
+   {
+    "name": "W0J8C",
+    "true": true,
+    "margin": 0.78
+   },
+   {
+    "name": "8H570",
+    "true": true,
+    "margin": 0.44
+   },
+   {
+    "name": "B50MB",
+    "true": true,
+    "margin": 2.138
+   },
+   {
+    "name": "ZJ37U",
+    "true": true,
+    "margin": null
+   },
+   {
+    "name": "Q5YDL",
+    "true": true,
+    "margin": null
+   },
+   {
+    "name": "DPB7X",
+    "true": true,
+    "margin": 0.074
+   },
+   {
+    "name": "U9NI5",
+    "true": true,
+    "margin": 0.124
+   },
+   {
+    "name": "OHOFG",
+    "true": true,
+    "margin": 1.607
+   },
+   {
+    "name": "B0XI9",
+    "true": true,
+    "margin": 1.435
+   },
+   {
+    "name": "UM5II",
+    "true": true,
+    "margin": 0.797
+   },
+   {
+    "name": "W1CG2",
+    "true": true,
+    "margin": null
+   },
+   {
+    "name": "2Q6SZ",
+    "true": true,
+    "margin": 1.412
+   },
+   {
+    "name": "VS7VS",
+    "true": false,
+    "margin": -0.18
+   },
+   {
+    "name": "LE7PM",
+    "true": false,
+    "margin": 1.421
+   },
+   {
+    "name": "OT35M",
+    "true": false,
+    "margin": -0.096
+   },
+   {
+    "name": "WUTHF",
+    "true": false,
+    "margin": -1.235
+   },
+   {
+    "name": "QLFR5",
+    "true": false,
+    "margin": -2.319
+   },
+   {
+    "name": "10M0F",
+    "true": false,
+    "margin": -0.613
+   },
+   {
+    "name": "EXYY8",
+    "true": false,
+    "margin": -1.275
+   },
+   {
+    "name": "HBWLV",
+    "true": false,
+    "margin": -1.792
+   },
+   {
+    "name": "PGPSJ",
+    "true": false,
+    "margin": -0.023
+   },
+   {
+    "name": "XO8NL",
+    "true": false,
+    "margin": -0.448
+   },
+   {
+    "name": "FV8CK",
+    "true": false,
+    "margin": -2.612
+   },
+   {
+    "name": "8RU1Q",
+    "true": false,
+    "margin": -2.715
+   },
+   {
+    "name": "E9UYZ",
+    "true": false,
+    "margin": -0.265
+   },
+   {
+    "name": "4GLAP",
+    "true": false,
+    "margin": -0.28
+   },
+   {
+    "name": "U5RYN",
+    "true": false,
+    "margin": -3.032
+   },
+   {
+    "name": "7TA23",
+    "true": false,
+    "margin": -0.437
+   },
+   {
+    "name": "SV6KF",
+    "true": false,
+    "margin": -1.527
+   },
+   {
+    "name": "QYM5H",
+    "true": false,
+    "margin": -0.242
+   },
+   {
+    "name": "5RPZA",
+    "true": false,
+    "margin": 0.188
+   },
+   {
+    "name": "DK9PH",
+    "true": false,
+    "margin": -0.276
+   },
+   {
+    "name": "AGGSE",
+    "true": false,
+    "margin": 0.157
+   },
+   {
+    "name": "3MZZI",
+    "true": false,
+    "margin": -1.891
+   },
+   {
+    "name": "JC3TE",
+    "true": false,
+    "margin": null
+   },
+   {
+    "name": "YHXU9",
+    "true": false,
+    "margin": -0.192
+   },
+   {
+    "name": "SPF63",
+    "true": false,
+    "margin": null
+   },
+   {
+    "name": "3W1GP",
+    "true": false,
+    "margin": -1.658
+   },
+   {
+    "name": "LKH9A",
+    "true": false,
+    "margin": -0.786
+   },
+   {
+    "name": "T96JC",
+    "true": false,
+    "margin": -1.75
+   },
+   {
+    "name": "1FX8Q",
+    "true": false,
+    "margin": -1.334
+   },
+   {
+    "name": "Q5MDU",
+    "true": false,
+    "margin": null
+   },
+   {
+    "name": "GKH0F",
+    "true": false,
+    "margin": -1.946
+   },
+   {
+    "name": "TUD6M",
+    "true": false,
+    "margin": -3.27
+   },
+   {
+    "name": "PMJKO",
+    "true": false,
+    "margin": -0.457
+   },
+   {
+    "name": "K64GM",
+    "true": false,
+    "margin": -0.405
+   },
+   {
+    "name": "S444Y",
+    "true": false,
+    "margin": -0.743
+   },
+   {
+    "name": "UX0YW",
+    "true": false,
+    "margin": 1.564
+   },
+   {
+    "name": "OWUW8",
+    "true": false,
+    "margin": null
+   },
+   {
+    "name": "OETY6",
+    "true": false,
+    "margin": 0.928
+   },
+   {
+    "name": "LBRYS",
+    "true": false,
+    "margin": -1.504
+   },
+   {
+    "name": "WWL0K",
+    "true": false,
+    "margin": -2.683
+   },
+   {
+    "name": "S591U",
+    "true": false,
+    "margin": -0.766
+   },
+   {
+    "name": "PT4XS",
+    "true": false,
+    "margin": -0.794
+   },
+   {
+    "name": "4WVTC",
+    "true": false,
+    "margin": -2.101
+   },
+   {
+    "name": "H032R",
+    "true": false,
+    "margin": -0.701
+   },
+   {
+    "name": "GL7E6",
+    "true": false,
+    "margin": -0.658
+   },
+   {
+    "name": "9LWQ6",
+    "true": false,
+    "margin": -1.647
+   },
+   {
+    "name": "7835X",
+    "true": false,
+    "margin": -2.009
+   },
+   {
+    "name": "9OCQT",
+    "true": false,
+    "margin": null
+   },
+   {
+    "name": "JIUH7",
+    "true": false,
+    "margin": 0.512
+   },
+   {
+    "name": "LKNZD",
+    "true": false,
+    "margin": -2.04
+   },
+   {
+    "name": "BDY1V",
+    "true": false,
+    "margin": -1.923
+   },
+   {
+    "name": "EHS68",
+    "true": false,
+    "margin": -2.668
+   },
+   {
+    "name": "L39A4",
+    "true": false,
+    "margin": -0.996
+   },
+   {
+    "name": "TRHT1",
+    "true": false,
+    "margin": null
+   },
+   {
+    "name": "5R7VN",
+    "true": false,
+    "margin": -1.179
+   },
+   {
+    "name": "7O6FK",
+    "true": false,
+    "margin": null
+   },
+   {
+    "name": "NJANX",
+    "true": false,
+    "margin": -1.705
+   },
+   {
+    "name": "75M1Z",
+    "true": false,
+    "margin": -1.488
+   },
+   {
+    "name": "I9CDV",
+    "true": true,
+    "margin": -0.747
+   },
+   {
+    "name": "KIJG4",
+    "true": false,
+    "margin": -0.692
+   },
+   {
+    "name": "G2JR9",
+    "true": false,
+    "margin": 0.084
+   },
+   {
+    "name": "L5YHH",
+    "true": true,
+    "margin": 1.658
+   },
+   {
+    "name": "7V4NJ",
+    "true": false,
+    "margin": 0.338
+   },
+   {
+    "name": "JMCBE",
+    "true": false,
+    "margin": -2.375
+   },
+   {
+    "name": "OTUV7",
+    "true": true,
+    "margin": 0.199
+   },
+   {
+    "name": "ST7MR",
+    "true": false,
+    "margin": -0.551
+   },
+   {
+    "name": "6TC5G",
+    "true": false,
+    "margin": -1.964
+   },
+   {
+    "name": "JOMFO",
+    "true": false,
+    "margin": null
+   },
+   {
+    "name": "WISO0",
+    "true": false,
+    "margin": -0.741
+   },
+   {
+    "name": "337O2",
+    "true": false,
+    "margin": -0.823
+   },
+   {
+    "name": "61IVZ",
+    "true": false,
+    "margin": -2.18
+   },
+   {
+    "name": "D8K7T",
+    "true": false,
+    "margin": null
+   },
+   {
+    "name": "1E1EN",
+    "true": false,
+    "margin": 0.205
+   },
+   {
+    "name": "JKWJ6",
+    "true": true,
+    "margin": 0.18
+   },
+   {
+    "name": "HRASP",
+    "true": false,
+    "margin": -0.617
+   },
+   {
+    "name": "VIN5T",
+    "true": false,
+    "margin": 0.698
+   },
+   {
+    "name": "FORXE",
+    "true": false,
+    "margin": -0.98
+   },
+   {
+    "name": "H43VE",
+    "true": false,
+    "margin": null
+   },
+   {
+    "name": "6IHRD",
+    "true": false,
+    "margin": 0.512
+   },
+   {
+    "name": "N6FZ7",
+    "true": false,
+    "margin": null
+   },
+   {
+    "name": "RXQEJ",
+    "true": false,
+    "margin": -1.62
+   },
+   {
+    "name": "WEW2E",
+    "true": false,
+    "margin": -1.48
+   },
+   {
+    "name": "1VRH1",
+    "true": false,
+    "margin": null
+   },
+   {
+    "name": "TESF6",
+    "true": false,
+    "margin": 0.359
+   },
+   {
+    "name": "ZDV60",
+    "true": false,
+    "margin": -2.176
+   },
+   {
+    "name": "N0ZPI",
+    "true": false,
+    "margin": -0.515
+   },
+   {
+    "name": "F66WG",
+    "true": true,
+    "margin": 0.864
+   },
+   {
+    "name": "CUQYX",
+    "true": false,
+    "margin": -0.83
+   },
+   {
+    "name": "SX248",
+    "true": false,
+    "margin": -0.86
+   },
+   {
+    "name": "SANRG",
+    "true": false,
+    "margin": 0.147
+   },
+   {
+    "name": "BL7OF",
+    "true": false,
+    "margin": -1.091
+   },
+   {
+    "name": "8ZPXA",
+    "true": false,
+    "margin": null
+   },
+   {
+    "name": "79VVK",
+    "true": false,
+    "margin": -1.737
+   },
+   {
+    "name": "86E2E",
+    "true": true,
+    "margin": null
+   },
+   {
+    "name": "KE5EM",
+    "true": false,
+    "margin": -1.497
+   },
+   {
+    "name": "41A89",
+    "true": false,
+    "margin": null
+   },
+   {
+    "name": "A59CN",
+    "true": false,
+    "margin": -0.073
+   },
+   {
+    "name": "LXEPT",
+    "true": false,
+    "margin": -1.088
+   },
+   {
+    "name": "FTNCO",
+    "true": false,
+    "margin": -0.911
+   },
+   {
+    "name": "3JCEI",
+    "true": false,
+    "margin": -0.688
+   },
+   {
+    "name": "QSVXJ",
+    "true": false,
+    "margin": 0.92
+   },
+   {
+    "name": "C7G1S",
+    "true": false,
+    "margin": -0.231
+   },
+   {
+    "name": "E8JEJ",
+    "true": false,
+    "margin": null
+   },
+   {
+    "name": "G7K5A",
+    "true": false,
+    "margin": -3.93
+   },
+   {
+    "name": "UL5X4",
+    "true": false,
+    "margin": 1.323
+   },
+   {
+    "name": "SS3IL",
+    "true": false,
+    "margin": null
+   },
+   {
+    "name": "3MX8V",
+    "true": false,
+    "margin": -2.539
+   },
+   {
+    "name": "2AG8W",
+    "true": false,
+    "margin": -0.369
+   },
+   {
+    "name": "QVD5B",
+    "true": false,
+    "margin": -1.886
+   },
+   {
+    "name": "YSE1G",
+    "true": false,
+    "margin": -1.829
+   },
+   {
+    "name": "8LVCL",
+    "true": false,
+    "margin": -1.311
+   },
+   {
+    "name": "TFWNO",
+    "true": true,
+    "margin": 0.549
+   },
+   {
+    "name": "AZPOX",
+    "true": false,
+    "margin": -1.449
+   },
+   {
+    "name": "NACLT",
+    "true": false,
+    "margin": -2.283
+   },
+   {
+    "name": "X7QXE",
+    "true": false,
+    "margin": null
+   },
+   {
+    "name": "GBD1Y",
+    "true": true,
+    "margin": -1.521
+   },
+   {
+    "name": "3VT73",
+    "true": false,
+    "margin": -0.56
+   },
+   {
+    "name": "NP0YG",
+    "true": false,
+    "margin": -1.031
+   },
+   {
+    "name": "ZTWJB",
+    "true": false,
+    "margin": -0.696
+   },
+   {
+    "name": "GMPHO",
+    "true": false,
+    "margin": -2.086
+   },
+   {
+    "name": "88ZT4",
+    "true": false,
+    "margin": 0.534
+   },
+   {
+    "name": "JKGTN",
+    "true": false,
+    "margin": 0.303
+   },
+   {
+    "name": "H047B",
+    "true": false,
+    "margin": -0.07
+   },
+   {
+    "name": "SAO1A",
+    "true": false,
+    "margin": 0.624
+   },
+   {
+    "name": "422BV",
+    "true": false,
+    "margin": -0.867
+   },
+   {
+    "name": "0HGNK",
+    "true": false,
+    "margin": null
+   },
+   {
+    "name": "0UK3H",
+    "true": false,
+    "margin": null
+   },
+   {
+    "name": "4RKKP",
+    "true": false,
+    "margin": 0.435
+   },
+   {
+    "name": "6FJBD",
+    "true": false,
+    "margin": -0.374
+   },
+   {
+    "name": "DHDCF",
+    "true": false,
+    "margin": -0.465
+   },
+   {
+    "name": "7R0LB",
+    "true": false,
+    "margin": 0.417
+   },
+   {
+    "name": "JOHZ0",
+    "true": false,
+    "margin": -0.065
+   },
+   {
+    "name": "KCRQU",
+    "true": false,
+    "margin": -0.133
+   },
+   {
+    "name": "DGHSW",
+    "true": false,
+    "margin": null
+   },
+   {
+    "name": "GL2JW",
+    "true": false,
+    "margin": 0.541
+   },
+   {
+    "name": "NAZ52",
+    "true": false,
+    "margin": 0.893
+   },
+   {
+    "name": "IQA16",
+    "true": false,
+    "margin": -0.194
+   },
+   {
+    "name": "7NXWU",
+    "true": false,
+    "margin": null
+   },
+   {
+    "name": "T5ECU",
+    "true": false,
+    "margin": 1.02
+   },
+   {
+    "name": "FRGXE",
+    "true": false,
+    "margin": -0.822
+   },
+   {
+    "name": "9PXI9",
+    "true": false,
+    "margin": -0.57
+   },
+   {
+    "name": "0M0T4",
+    "true": false,
+    "margin": -1.263
+   },
+   {
+    "name": "XSVLL",
+    "true": false,
+    "margin": -1.556
+   },
+   {
+    "name": "M4FOP",
+    "true": false,
+    "margin": -1.594
+   },
+   {
+    "name": "TCJWE",
+    "true": false,
+    "margin": 1.096
+   },
+   {
+    "name": "R55C1",
+    "true": false,
+    "margin": null
+   },
+   {
+    "name": "HQ8ZM",
+    "true": false,
+    "margin": null
+   },
+   {
+    "name": "48XER",
+    "true": false,
+    "margin": -0.805
+   },
+   {
+    "name": "FKK5R",
+    "true": false,
+    "margin": -0.232
+   },
+   {
+    "name": "OE2M1",
+    "true": false,
+    "margin": -0.343
+   },
+   {
+    "name": "VHD24",
+    "true": false,
+    "margin": null
+   },
+   {
+    "name": "N56QO",
+    "true": false,
+    "margin": 0.439
+   },
+   {
+    "name": "4BIMI",
+    "true": false,
+    "margin": -0.14
+   },
+   {
+    "name": "FR5FD",
+    "true": false,
+    "margin": null
+   },
+   {
+    "name": "T3R3K",
+    "true": false,
+    "margin": null
+   },
+   {
+    "name": "PJUM0",
+    "true": false,
+    "margin": 0.428
+   },
+   {
+    "name": "2OJY8",
+    "true": false,
+    "margin": -0.104
+   },
+   {
+    "name": "UBCH6",
+    "true": false,
+    "margin": -0.066
+   },
+   {
+    "name": "8QWE4",
+    "true": false,
+    "margin": -0.986
+   },
+   {
+    "name": "77Z0Z",
+    "true": false,
+    "margin": -0.747
+   },
+   {
+    "name": "2RFLZ",
+    "true": false,
+    "margin": 0.047
+   },
+   {
+    "name": "29R4M",
+    "true": false,
+    "margin": -0.463
+   },
+   {
+    "name": "NX8X9",
+    "true": false,
+    "margin": -1.488
+   },
+   {
+    "name": "EJZZZ",
+    "true": false,
+    "margin": 0.3
+   },
+   {
+    "name": "NBSPH",
+    "true": false,
+    "margin": 0.327
+   },
+   {
+    "name": "B0SV3",
+    "true": false,
+    "margin": -0.049
+   },
+   {
+    "name": "GCI2J",
+    "true": false,
+    "margin": -1.702
+   },
+   {
+    "name": "PXY5Q",
+    "true": false,
+    "margin": 0.519
+   },
+   {
+    "name": "QD1U7",
+    "true": false,
+    "margin": 0.491
+   },
+   {
+    "name": "WXXYY",
+    "true": false,
+    "margin": 0.813
+   },
+   {
+    "name": "YOCI8",
+    "true": false,
+    "margin": -0.026
+   },
+   {
+    "name": "2OHTZ",
+    "true": false,
+    "margin": -0.276
+   },
+   {
+    "name": "FOP0L",
+    "true": false,
+    "margin": 0.648
+   },
+   {
+    "name": "9UPC6",
+    "true": false,
+    "margin": -0.055
+   },
+   {
+    "name": "BFH78",
+    "true": false,
+    "margin": -0.886
+   },
+   {
+    "name": "H411A",
+    "true": false,
+    "margin": -0.446
+   },
+   {
+    "name": "J9T5D",
+    "true": false,
+    "margin": -1.661
+   },
+   {
+    "name": "DWH0T",
+    "true": false,
+    "margin": -0.9
+   },
+   {
+    "name": "RJNAB",
+    "true": false,
+    "margin": 1.105
+   },
+   {
+    "name": "UE638",
+    "true": false,
+    "margin": -1.389
+   },
+   {
+    "name": "8D6PU",
+    "true": false,
+    "margin": null
+   },
+   {
+    "name": "W0QSB",
+    "true": false,
+    "margin": -0.044
+   },
+   {
+    "name": "2XKVQ",
+    "true": false,
+    "margin": -2.11
+   },
+   {
+    "name": "0QAZ7",
+    "true": false,
+    "margin": -0.71
+   },
+   {
+    "name": "DU416",
+    "true": false,
+    "margin": -0.085
+   },
+   {
+    "name": "YZ8HK",
+    "true": false,
+    "margin": -1.165
+   },
+   {
+    "name": "XQVXF",
+    "true": false,
+    "margin": 1.075
+   },
+   {
+    "name": "CS7HY",
+    "true": false,
+    "margin": -0.167
+   },
+   {
+    "name": "8IDIY",
+    "true": false,
+    "margin": -1.264
+   },
+   {
+    "name": "JCT0K",
+    "true": false,
+    "margin": -1.213
+   },
+   {
+    "name": "LQD66",
+    "true": false,
+    "margin": -0.086
+   },
+   {
+    "name": "PUY34",
+    "true": false,
+    "margin": -0.949
+   },
+   {
+    "name": "6IL0C",
+    "true": false,
+    "margin": -0.413
+   },
+   {
+    "name": "NS0ZN",
+    "true": false,
+    "margin": 0.206
+   },
+   {
+    "name": "FSOFF",
+    "true": false,
+    "margin": -0.116
+   },
+   {
+    "name": "47Y1V",
+    "true": false,
+    "margin": -1.157
+   },
+   {
+    "name": "015XE",
+    "true": false,
+    "margin": null
+   },
+   {
+    "name": "YX3V0",
+    "true": false,
+    "margin": -1.068
+   },
+   {
+    "name": "F5UVQ",
+    "true": false,
+    "margin": -0.584
+   },
+   {
+    "name": "XXS99",
+    "true": false,
+    "margin": -0.823
+   },
+   {
+    "name": "SW5TC",
+    "true": false,
+    "margin": -1.965
+   },
+   {
+    "name": "6C0BK",
+    "true": false,
+    "margin": -0.277
+   },
+   {
+    "name": "IQY10",
+    "true": false,
+    "margin": -2.306
+   },
+   {
+    "name": "ZF7YA",
+    "true": false,
+    "margin": -0.979
+   },
+   {
+    "name": "BPT87",
+    "true": false,
+    "margin": -0.766
+   },
+   {
+    "name": "5WS7U",
+    "true": false,
+    "margin": -2.309
+   },
+   {
+    "name": "DX845",
+    "true": false,
+    "margin": -1.499
+   },
+   {
+    "name": "WC5QK",
+    "true": false,
+    "margin": -2.319
+   },
+   {
+    "name": "5CN21",
+    "true": false,
+    "margin": -1.2
+   },
+   {
+    "name": "OVFVJ",
+    "true": false,
+    "margin": -1.628
+   },
+   {
+    "name": "L2502",
+    "true": false,
+    "margin": -1.48
+   },
+   {
+    "name": "R971Z",
+    "true": false,
+    "margin": -1.927
+   },
+   {
+    "name": "EURF2",
+    "true": false,
+    "margin": -1.927
+   },
+   {
+    "name": "4LNPN",
+    "true": false,
+    "margin": -0.137
+   },
+   {
+    "name": "IULK6",
+    "true": false,
+    "margin": 0.94
+   },
+   {
+    "name": "5I5E5",
+    "true": false,
+    "margin": 0.255
+   },
+   {
+    "name": "Y2EID",
+    "true": false,
+    "margin": -1.249
+   },
+   {
+    "name": "ZHRPD",
+    "true": false,
+    "margin": -0.461
+   },
+   {
+    "name": "5SMU6",
+    "true": false,
+    "margin": 1.104
+   },
+   {
+    "name": "MWX5K",
+    "true": false,
+    "margin": -1.846
+   },
+   {
+    "name": "BQ963",
+    "true": false,
+    "margin": 0.831
+   },
+   {
+    "name": "LSCMZ",
+    "true": false,
+    "margin": -0.909
+   },
+   {
+    "name": "TE4PT",
+    "true": false,
+    "margin": -2.537
+   },
+   {
+    "name": "LLRKS",
+    "true": false,
+    "margin": -0.491
+   },
+   {
+    "name": "5D85P",
+    "true": false,
+    "margin": -1.454
+   },
+   {
+    "name": "5W1Z7",
+    "true": false,
+    "margin": null
+   },
+   {
+    "name": "J95U1",
+    "true": false,
+    "margin": 0.052
+   },
+   {
+    "name": "6V20P",
+    "true": false,
+    "margin": null
+   },
+   {
+    "name": "DZUR7",
+    "true": false,
+    "margin": -0.585
+   },
+   {
+    "name": "3KDI5",
+    "true": false,
+    "margin": -0.912
+   },
+   {
+    "name": "RG0JH",
+    "true": false,
+    "margin": null
+   },
+   {
+    "name": "DMO76",
+    "true": false,
+    "margin": null
+   },
+   {
+    "name": "OVFR0",
+    "true": false,
+    "margin": -1.871
+   },
+   {
+    "name": "XZ2WT",
+    "true": false,
+    "margin": -1.686
+   },
+   {
+    "name": "WK9HE",
+    "true": false,
+    "margin": -0.989
+   },
+   {
+    "name": "NHYRG",
+    "true": false,
+    "margin": -1.409
+   },
+   {
+    "name": "UMTLM",
+    "true": false,
+    "margin": -1.088
+   },
+   {
+    "name": "T5SI3",
+    "true": false,
+    "margin": 0.571
+   },
+   {
+    "name": "BLWIW",
+    "true": false,
+    "margin": null
+   },
+   {
+    "name": "95GB4",
+    "true": false,
+    "margin": -0.434
+   }
+  ]
+ },
+ "throwing": {
+  "training windows": [
+   927,
+   4303
+  ],
+  "penalty": 1.0,
+  "AUC on training people left out": {
+   "0.01": 0.7470538914196025,
+   "0.1": 0.7573518509997597,
+   "1.0": 0.7580823069883484,
+   "10.0": 0.7502473197441678
+  },
+  "video AUC": 0.7342244741491383,
+  "video AUC, 95% range": [
+   0.6807778554924483,
+   0.8074081882850448
+  ],
+  "moment AUC": 0.8098890347837173,
+  "found": [
+   78,
+   131
+  ],
+  "false alarms": [
+   50,
+   229
+  ],
+  "accuracy": 0.7138888888888889,
+  "balanced accuracy": 0.6885396179872663,
+  "never in view long enough": 51,
+  "only videos with the person in view long enough": {
+   "found": [
+    78,
+    112
+   ],
+   "false alarms": [
+    50,
+    197
+   ]
+  },
+  "only videos the live engine would judge": {
+   "found": [
+    55,
+    72
+   ],
+   "false alarms": [
+    36,
+    128
+   ]
+  },
+  "alarms by content, videos without this action": {
+   "drinking": [
+    3,
+    49
+   ],
+   "holding or taking food": [
+    17,
+    108
+   ],
+   "eating": [
+    13,
+    109
+   ],
+   "small item thrown": [
+    0,
+    0
+   ]
+  },
+  "found, small item thrown": [
+   76,
+   127
+  ],
+  "videos": [
+   {
+    "name": "50EBU",
+    "true": false,
+    "margin": 0.033
+   },
+   {
+    "name": "STHIK",
+    "true": false,
+    "margin": null
+   },
+   {
+    "name": "0N4KN",
+    "true": false,
+    "margin": -1.647
+   },
+   {
+    "name": "9MNZ5",
+    "true": false,
+    "margin": -0.182
+   },
+   {
+    "name": "JSIRZ",
+    "true": false,
+    "margin": -0.382
+   },
+   {
+    "name": "CSHTJ",
+    "true": false,
+    "margin": null
+   },
+   {
+    "name": "3OZUX",
+    "true": false,
+    "margin": 0.18
+   },
+   {
+    "name": "KWJ5O",
+    "true": false,
+    "margin": -0.766
+   },
+   {
+    "name": "SH20Q",
+    "true": true,
+    "margin": -0.769
+   },
+   {
+    "name": "999BP",
+    "true": false,
+    "margin": -0.169
+   },
+   {
+    "name": "44PFW",
+    "true": false,
+    "margin": -0.593
+   },
+   {
+    "name": "TQO6O",
+    "true": false,
+    "margin": -0.974
+   },
+   {
+    "name": "LA266",
+    "true": false,
+    "margin": -0.536
+   },
+   {
+    "name": "OU3XH",
+    "true": false,
+    "margin": -0.677
+   },
+   {
+    "name": "1XBU2",
+    "true": false,
+    "margin": -1.078
+   },
+   {
+    "name": "FNBYE",
+    "true": false,
+    "margin": -0.235
+   },
+   {
+    "name": "XMI29",
+    "true": false,
+    "margin": -0.988
+   },
+   {
+    "name": "SLHDI",
+    "true": false,
+    "margin": 0.456
+   },
+   {
+    "name": "SLT0S",
+    "true": false,
+    "margin": -0.382
+   },
+   {
+    "name": "W7EDM",
+    "true": false,
+    "margin": -0.542
+   },
+   {
+    "name": "EEVD3",
+    "true": false,
+    "margin": -0.426
+   },
+   {
+    "name": "7E2AJ",
+    "true": true,
+    "margin": -0.879
+   },
+   {
+    "name": "G71O7",
+    "true": false,
+    "margin": 0.29
+   },
+   {
+    "name": "D4D2T",
+    "true": false,
+    "margin": 0.995
+   },
+   {
+    "name": "OUPCK",
+    "true": false,
+    "margin": null
+   },
+   {
+    "name": "318CP",
+    "true": false,
+    "margin": -0.488
+   },
+   {
+    "name": "120YL",
+    "true": false,
+    "margin": -0.096
+   },
+   {
+    "name": "2U3X0",
+    "true": false,
+    "margin": -0.761
+   },
+   {
+    "name": "SVIXG",
+    "true": false,
+    "margin": null
+   },
+   {
+    "name": "TJJKK",
+    "true": false,
+    "margin": -1.668
+   },
+   {
+    "name": "0WYBK",
+    "true": false,
+    "margin": 0.076
+   },
+   {
+    "name": "F3M1Q",
+    "true": true,
+    "margin": 0.132
+   },
+   {
+    "name": "4ZJXR",
+    "true": false,
+    "margin": null
+   },
+   {
+    "name": "O6DJW",
+    "true": false,
+    "margin": -0.971
+   },
+   {
+    "name": "69R8T",
+    "true": false,
+    "margin": -0.44
+   },
+   {
+    "name": "6U47G",
+    "true": false,
+    "margin": -0.743
+   },
+   {
+    "name": "QUXYH",
+    "true": false,
+    "margin": -0.727
+   },
+   {
+    "name": "1VF27",
+    "true": false,
+    "margin": null
+   },
+   {
+    "name": "3J85M",
+    "true": false,
+    "margin": -0.901
+   },
+   {
+    "name": "JHB0M",
+    "true": false,
+    "margin": -0.601
+   },
+   {
+    "name": "YOCRB",
+    "true": false,
+    "margin": -0.593
+   },
+   {
+    "name": "ICQUJ",
+    "true": false,
+    "margin": null
+   },
+   {
+    "name": "BEJVY",
+    "true": true,
+    "margin": -0.598
+   },
+   {
+    "name": "7XMBM",
+    "true": false,
+    "margin": -0.872
+   },
+   {
+    "name": "DAA3F",
+    "true": false,
+    "margin": 0.073
+   },
+   {
+    "name": "RFH6M",
+    "true": true,
+    "margin": 0.44
+   },
+   {
+    "name": "B6T4P",
+    "true": false,
+    "margin": -1.346
+   },
+   {
+    "name": "DCSYP",
+    "true": false,
+    "margin": null
+   },
+   {
+    "name": "YYLKT",
+    "true": true,
+    "margin": null
+   },
+   {
+    "name": "50E06",
+    "true": true,
+    "margin": 0.672
+   },
+   {
+    "name": "Q6290",
+    "true": false,
+    "margin": -0.916
+   },
+   {
+    "name": "DJVKE",
+    "true": false,
+    "margin": -1.202
+   },
+   {
+    "name": "0PVKV",
+    "true": false,
+    "margin": -1.069
+   },
+   {
+    "name": "G8NEV",
+    "true": false,
+    "margin": -0.416
+   },
+   {
+    "name": "BW2OT",
+    "true": false,
+    "margin": -0.984
+   },
+   {
+    "name": "8Q7ZI",
+    "true": true,
+    "margin": -0.561
+   },
+   {
+    "name": "HXR3Z",
+    "true": false,
+    "margin": -0.974
+   },
+   {
+    "name": "5OV3M",
+    "true": false,
+    "margin": -1.292
+   },
+   {
+    "name": "9FVR3",
+    "true": false,
+    "margin": null
+   },
+   {
+    "name": "W4WQ0",
+    "true": false,
+    "margin": -0.782
+   },
+   {
+    "name": "MOTWW",
+    "true": false,
+    "margin": -0.087
+   },
+   {
+    "name": "M4Z0M",
+    "true": false,
+    "margin": -2.23
+   },
+   {
+    "name": "3Q6N1",
+    "true": false,
+    "margin": -0.924
+   },
+   {
+    "name": "E84XY",
+    "true": false,
+    "margin": -0.609
+   },
+   {
+    "name": "2B577",
+    "true": false,
+    "margin": -0.521
+   },
+   {
+    "name": "3AVAH",
+    "true": false,
+    "margin": -0.19
+   },
+   {
+    "name": "ODD3K",
+    "true": false,
+    "margin": 0.203
+   },
+   {
+    "name": "KMZDA",
+    "true": false,
+    "margin": -1.665
+   },
+   {
+    "name": "MSVWC",
+    "true": true,
+    "margin": -0.616
+   },
+   {
+    "name": "AYZS4",
+    "true": false,
+    "margin": 0.193
+   },
+   {
+    "name": "TDGNE",
+    "true": false,
+    "margin": -0.718
+   },
+   {
+    "name": "3IPI3",
+    "true": false,
+    "margin": -1.418
+   },
+   {
+    "name": "KO2MY",
+    "true": false,
+    "margin": -0.507
+   },
+   {
+    "name": "J662Y",
+    "true": false,
+    "margin": 0.066
+   },
+   {
+    "name": "E5ZF5",
+    "true": false,
+    "margin": 0.111
+   },
+   {
+    "name": "3WMV4",
+    "true": false,
+    "margin": -1.119
+   },
+   {
+    "name": "I7AS7",
+    "true": false,
+    "margin": 0.02
+   },
+   {
+    "name": "V1BX9",
+    "true": false,
+    "margin": -0.62
+   },
+   {
+    "name": "0TDOP",
+    "true": false,
+    "margin": -0.659
+   },
+   {
+    "name": "OGLCO",
+    "true": false,
+    "margin": -0.829
+   },
+   {
+    "name": "LLE9B",
+    "true": false,
+    "margin": -0.911
+   },
+   {
+    "name": "CM6T8",
+    "true": false,
+    "margin": null
+   },
+   {
+    "name": "PN1F2",
+    "true": false,
+    "margin": -0.244
+   },
+   {
+    "name": "UKSCV",
+    "true": false,
+    "margin": null
+   },
+   {
+    "name": "38B3F",
+    "true": false,
+    "margin": -1.331
+   },
+   {
+    "name": "I5OPP",
+    "true": false,
+    "margin": -2.01
+   },
+   {
+    "name": "5C4EK",
+    "true": false,
+    "margin": null
+   },
+   {
+    "name": "VAV4C",
+    "true": false,
+    "margin": -0.285
+   },
+   {
+    "name": "QIT2W",
+    "true": false,
+    "margin": 0.742
+   },
+   {
+    "name": "6CAZU",
+    "true": false,
+    "margin": -0.203
+   },
+   {
+    "name": "U4J2Q",
+    "true": false,
+    "margin": -1.261
+   },
+   {
+    "name": "OIL1V",
+    "true": false,
+    "margin": -1.013
+   },
+   {
+    "name": "HNDA6",
+    "true": false,
+    "margin": -0.225
+   },
+   {
+    "name": "OWRDE",
+    "true": false,
+    "margin": -0.487
+   },
+   {
+    "name": "RX7TC",
+    "true": false,
+    "margin": -0.591
+   },
+   {
+    "name": "UVLL9",
+    "true": false,
+    "margin": null
+   },
+   {
+    "name": "P4SB9",
+    "true": false,
+    "margin": -0.897
+   },
+   {
+    "name": "2NXFV",
+    "true": false,
+    "margin": -0.29
+   },
+   {
+    "name": "HVFXT",
+    "true": false,
+    "margin": -0.525
+   },
+   {
+    "name": "EEGGA",
+    "true": false,
+    "margin": -0.589
+   },
+   {
+    "name": "W65SM",
+    "true": false,
+    "margin": -0.651
+   },
+   {
+    "name": "T7ST5",
+    "true": true,
+    "margin": -0.584
+   },
+   {
+    "name": "J56G6",
+    "true": false,
+    "margin": -0.605
+   },
+   {
+    "name": "TNDT2",
+    "true": false,
+    "margin": -2.058
+   },
+   {
+    "name": "0KTWY",
+    "true": false,
+    "margin": -0.732
+   },
+   {
+    "name": "FG9NT",
+    "true": false,
+    "margin": -0.659
+   },
+   {
+    "name": "ZDWM7",
+    "true": false,
+    "margin": -1.109
+   },
+   {
+    "name": "Q0IHP",
+    "true": false,
+    "margin": -0.521
+   },
+   {
+    "name": "W0J8C",
+    "true": true,
+    "margin": -0.785
+   },
+   {
+    "name": "8H570",
+    "true": false,
+    "margin": -0.753
+   },
+   {
+    "name": "B50MB",
+    "true": false,
+    "margin": -0.389
+   },
+   {
+    "name": "ZJ37U",
+    "true": false,
+    "margin": null
+   },
+   {
+    "name": "Q5YDL",
+    "true": false,
+    "margin": null
+   },
+   {
+    "name": "DPB7X",
+    "true": false,
+    "margin": -1.289
+   },
+   {
+    "name": "U9NI5",
+    "true": false,
+    "margin": -1.396
+   },
+   {
+    "name": "OHOFG",
+    "true": false,
+    "margin": -0.989
+   },
+   {
+    "name": "B0XI9",
+    "true": false,
+    "margin": -0.722
+   },
+   {
+    "name": "UM5II",
+    "true": false,
+    "margin": -0.74
+   },
+   {
+    "name": "W1CG2",
+    "true": false,
+    "margin": null
+   },
+   {
+    "name": "2Q6SZ",
+    "true": false,
+    "margin": -1.196
+   },
+   {
+    "name": "VS7VS",
+    "true": true,
+    "margin": 0.34
+   },
+   {
+    "name": "LE7PM",
+    "true": true,
+    "margin": -0.586
+   },
+   {
+    "name": "OT35M",
+    "true": true,
+    "margin": 1.914
+   },
+   {
+    "name": "WUTHF",
+    "true": true,
+    "margin": 0.854
+   },
+   {
+    "name": "QLFR5",
+    "true": true,
+    "margin": -0.244
+   },
+   {
+    "name": "10M0F",
+    "true": true,
+    "margin": 0.785
+   },
+   {
+    "name": "EXYY8",
+    "true": true,
+    "margin": 0.23
+   },
+   {
+    "name": "HBWLV",
+    "true": true,
+    "margin": -0.048
+   },
+   {
+    "name": "PGPSJ",
+    "true": true,
+    "margin": 0.103
+   },
+   {
+    "name": "XO8NL",
+    "true": true,
+    "margin": 1.346
+   },
+   {
+    "name": "FV8CK",
+    "true": true,
+    "margin": 0.53
+   },
+   {
+    "name": "8RU1Q",
+    "true": true,
+    "margin": 0.887
+   },
+   {
+    "name": "E9UYZ",
+    "true": true,
+    "margin": -0.078
+   },
+   {
+    "name": "4GLAP",
+    "true": true,
+    "margin": 1.424
+   },
+   {
+    "name": "U5RYN",
+    "true": true,
+    "margin": 0.528
+   },
+   {
+    "name": "7TA23",
+    "true": true,
+    "margin": 0.905
+   },
+   {
+    "name": "SV6KF",
+    "true": true,
+    "margin": -0.133
+   },
+   {
+    "name": "QYM5H",
+    "true": true,
+    "margin": -1.145
+   },
+   {
+    "name": "5RPZA",
+    "true": true,
+    "margin": 0.636
+   },
+   {
+    "name": "DK9PH",
+    "true": true,
+    "margin": 0.669
+   },
+   {
+    "name": "AGGSE",
+    "true": true,
+    "margin": 0.359
+   },
+   {
+    "name": "3MZZI",
+    "true": true,
+    "margin": 0.232
+   },
+   {
+    "name": "JC3TE",
+    "true": true,
+    "margin": null
+   },
+   {
+    "name": "YHXU9",
+    "true": true,
+    "margin": 1.55
+   },
+   {
+    "name": "SPF63",
+    "true": true,
+    "margin": null
+   },
+   {
+    "name": "3W1GP",
+    "true": true,
+    "margin": 1.058
+   },
+   {
+    "name": "LKH9A",
+    "true": true,
+    "margin": -0.358
+   },
+   {
+    "name": "T96JC",
+    "true": true,
+    "margin": 1.257
+   },
+   {
+    "name": "1FX8Q",
+    "true": true,
+    "margin": -0.103
+   },
+   {
+    "name": "Q5MDU",
+    "true": true,
+    "margin": null
+   },
+   {
+    "name": "GKH0F",
+    "true": true,
+    "margin": 0.787
+   },
+   {
+    "name": "TUD6M",
+    "true": true,
+    "margin": 0.361
+   },
+   {
+    "name": "PMJKO",
+    "true": true,
+    "margin": -1.009
+   },
+   {
+    "name": "K64GM",
+    "true": true,
+    "margin": -0.562
+   },
+   {
+    "name": "S444Y",
+    "true": true,
+    "margin": 0.396
+   },
+   {
+    "name": "UX0YW",
+    "true": true,
+    "margin": 0.702
+   },
+   {
+    "name": "OWUW8",
+    "true": true,
+    "margin": null
+   },
+   {
+    "name": "OETY6",
+    "true": true,
+    "margin": 0.811
+   },
+   {
+    "name": "LBRYS",
+    "true": true,
+    "margin": 0.963
+   },
+   {
+    "name": "WWL0K",
+    "true": true,
+    "margin": 0.885
+   },
+   {
+    "name": "S591U",
+    "true": true,
+    "margin": 1.193
+   },
+   {
+    "name": "PT4XS",
+    "true": true,
+    "margin": -0.255
+   },
+   {
+    "name": "4WVTC",
+    "true": true,
+    "margin": 0.226
+   },
+   {
+    "name": "H032R",
+    "true": true,
+    "margin": 2.053
+   },
+   {
+    "name": "GL7E6",
+    "true": true,
+    "margin": 0.674
+   },
+   {
+    "name": "9LWQ6",
+    "true": true,
+    "margin": 1.932
+   },
+   {
+    "name": "7835X",
+    "true": true,
+    "margin": 0.714
+   },
+   {
+    "name": "9OCQT",
+    "true": true,
+    "margin": null
+   },
+   {
+    "name": "JIUH7",
+    "true": true,
+    "margin": -0.929
+   },
+   {
+    "name": "LKNZD",
+    "true": true,
+    "margin": 1.501
+   },
+   {
+    "name": "BDY1V",
+    "true": true,
+    "margin": 0.761
+   },
+   {
+    "name": "EHS68",
+    "true": true,
+    "margin": 0.609
+   },
+   {
+    "name": "L39A4",
+    "true": true,
+    "margin": -0.091
+   },
+   {
+    "name": "TRHT1",
+    "true": true,
+    "margin": null
+   },
+   {
+    "name": "5R7VN",
+    "true": true,
+    "margin": 1.174
+   },
+   {
+    "name": "7O6FK",
+    "true": true,
+    "margin": null
+   },
+   {
+    "name": "NJANX",
+    "true": true,
+    "margin": -0.448
+   },
+   {
+    "name": "75M1Z",
+    "true": true,
+    "margin": 0.915
+   },
+   {
+    "name": "I9CDV",
+    "true": true,
+    "margin": -1.35
+   },
+   {
+    "name": "KIJG4",
+    "true": true,
+    "margin": -0.148
+   },
+   {
+    "name": "G2JR9",
+    "true": true,
+    "margin": -0.677
+   },
+   {
+    "name": "L5YHH",
+    "true": true,
+    "margin": -0.348
+   },
+   {
+    "name": "7V4NJ",
+    "true": true,
+    "margin": -0.367
+   },
+   {
+    "name": "JMCBE",
+    "true": true,
+    "margin": -0.801
+   },
+   {
+    "name": "OTUV7",
+    "true": true,
+    "margin": 0.259
+   },
+   {
+    "name": "ST7MR",
+    "true": true,
+    "margin": 1.321
+   },
+   {
+    "name": "6TC5G",
+    "true": true,
+    "margin": 0.976
+   },
+   {
+    "name": "JOMFO",
+    "true": true,
+    "margin": null
+   },
+   {
+    "name": "WISO0",
+    "true": true,
+    "margin": 0.957
+   },
+   {
+    "name": "337O2",
+    "true": true,
+    "margin": 1.501
+   },
+   {
+    "name": "61IVZ",
+    "true": true,
+    "margin": 1.768
+   },
+   {
+    "name": "D8K7T",
+    "true": true,
+    "margin": null
+   },
+   {
+    "name": "1E1EN",
+    "true": true,
+    "margin": 1.875
+   },
+   {
+    "name": "JKWJ6",
+    "true": true,
+    "margin": 0.959
+   },
+   {
+    "name": "HRASP",
+    "true": true,
+    "margin": -0.111
+   },
+   {
+    "name": "VIN5T",
+    "true": true,
+    "margin": 0.878
+   },
+   {
+    "name": "FORXE",
+    "true": true,
+    "margin": 0.96
+   },
+   {
+    "name": "H43VE",
+    "true": true,
+    "margin": null
+   },
+   {
+    "name": "6IHRD",
+    "true": true,
+    "margin": 0.082
+   },
+   {
+    "name": "N6FZ7",
+    "true": true,
+    "margin": null
+   },
+   {
+    "name": "RXQEJ",
+    "true": true,
+    "margin": 0.76
+   },
+   {
+    "name": "WEW2E",
+    "true": true,
+    "margin": 0.736
+   },
+   {
+    "name": "1VRH1",
+    "true": true,
+    "margin": null
+   },
+   {
+    "name": "TESF6",
+    "true": true,
+    "margin": 0.688
+   },
+   {
+    "name": "ZDV60",
+    "true": true,
+    "margin": -0.489
+   },
+   {
+    "name": "N0ZPI",
+    "true": true,
+    "margin": 0.231
+   },
+   {
+    "name": "F66WG",
+    "true": true,
+    "margin": 0.373
+   },
+   {
+    "name": "CUQYX",
+    "true": true,
+    "margin": 1.846
+   },
+   {
+    "name": "SX248",
+    "true": true,
+    "margin": 0.675
+   },
+   {
+    "name": "SANRG",
+    "true": true,
+    "margin": 1.661
+   },
+   {
+    "name": "BL7OF",
+    "true": true,
+    "margin": 1.403
+   },
+   {
+    "name": "8ZPXA",
+    "true": true,
+    "margin": null
+   },
+   {
+    "name": "79VVK",
+    "true": true,
+    "margin": 1.21
+   },
+   {
+    "name": "86E2E",
+    "true": true,
+    "margin": null
+   },
+   {
+    "name": "KE5EM",
+    "true": true,
+    "margin": 1.353
+   },
+   {
+    "name": "41A89",
+    "true": true,
+    "margin": null
+   },
+   {
+    "name": "A59CN",
+    "true": true,
+    "margin": 1.066
+   },
+   {
+    "name": "LXEPT",
+    "true": true,
+    "margin": 0.277
+   },
+   {
+    "name": "FTNCO",
+    "true": true,
+    "margin": 1.715
+   },
+   {
+    "name": "3JCEI",
+    "true": true,
+    "margin": 1.149
+   },
+   {
+    "name": "QSVXJ",
+    "true": true,
+    "margin": 0.705
+   },
+   {
+    "name": "C7G1S",
+    "true": true,
+    "margin": -0.131
+   },
+   {
+    "name": "E8JEJ",
+    "true": true,
+    "margin": null
+   },
+   {
+    "name": "G7K5A",
+    "true": true,
+    "margin": 0.507
+   },
+   {
+    "name": "UL5X4",
+    "true": true,
+    "margin": 0.134
+   },
+   {
+    "name": "SS3IL",
+    "true": true,
+    "margin": null
+   },
+   {
+    "name": "3MX8V",
+    "true": true,
+    "margin": 1.458
+   },
+   {
+    "name": "2AG8W",
+    "true": true,
+    "margin": 1.653
+   },
+   {
+    "name": "QVD5B",
+    "true": true,
+    "margin": -0.413
+   },
+   {
+    "name": "YSE1G",
+    "true": true,
+    "margin": 0.672
+   },
+   {
+    "name": "8LVCL",
+    "true": true,
+    "margin": 0.792
+   },
+   {
+    "name": "TFWNO",
+    "true": true,
+    "margin": 1.159
+   },
+   {
+    "name": "AZPOX",
+    "true": true,
+    "margin": -0.458
+   },
+   {
+    "name": "NACLT",
+    "true": true,
+    "margin": -0.778
+   },
+   {
+    "name": "X7QXE",
+    "true": true,
+    "margin": null
+   },
+   {
+    "name": "GBD1Y",
+    "true": true,
+    "margin": -0.337
+   },
+   {
+    "name": "3VT73",
+    "true": true,
+    "margin": 1.339
+   },
+   {
+    "name": "NP0YG",
+    "true": true,
+    "margin": 1.336
+   },
+   {
+    "name": "ZTWJB",
+    "true": true,
+    "margin": 0.558
+   },
+   {
+    "name": "GMPHO",
+    "true": true,
+    "margin": 0.897
+   },
+   {
+    "name": "88ZT4",
+    "true": false,
+    "margin": 0.328
+   },
+   {
+    "name": "JKGTN",
+    "true": false,
+    "margin": -0.237
+   },
+   {
+    "name": "H047B",
+    "true": false,
+    "margin": 0.662
+   },
+   {
+    "name": "SAO1A",
+    "true": false,
+    "margin": -1.145
+   },
+   {
+    "name": "422BV",
+    "true": false,
+    "margin": -0.377
+   },
+   {
+    "name": "0HGNK",
+    "true": false,
+    "margin": null
+   },
+   {
+    "name": "0UK3H",
+    "true": false,
+    "margin": null
+   },
+   {
+    "name": "4RKKP",
+    "true": false,
+    "margin": -0.322
+   },
+   {
+    "name": "6FJBD",
+    "true": false,
+    "margin": -0.914
+   },
+   {
+    "name": "DHDCF",
+    "true": false,
+    "margin": -1.099
+   },
+   {
+    "name": "7R0LB",
+    "true": false,
+    "margin": 0.504
+   },
+   {
+    "name": "JOHZ0",
+    "true": false,
+    "margin": -0.454
+   },
+   {
+    "name": "KCRQU",
+    "true": false,
+    "margin": -0.526
+   },
+   {
+    "name": "DGHSW",
+    "true": false,
+    "margin": null
+   },
+   {
+    "name": "GL2JW",
+    "true": false,
+    "margin": -1.722
+   },
+   {
+    "name": "NAZ52",
+    "true": false,
+    "margin": -0.445
+   },
+   {
+    "name": "IQA16",
+    "true": false,
+    "margin": 0.316
+   },
+   {
+    "name": "7NXWU",
+    "true": false,
+    "margin": null
+   },
+   {
+    "name": "T5ECU",
+    "true": false,
+    "margin": -0.284
+   },
+   {
+    "name": "FRGXE",
+    "true": false,
+    "margin": -1.791
+   },
+   {
+    "name": "9PXI9",
+    "true": false,
+    "margin": -0.287
+   },
+   {
+    "name": "0M0T4",
+    "true": false,
+    "margin": 0.668
+   },
+   {
+    "name": "XSVLL",
+    "true": false,
+    "margin": -0.503
+   },
+   {
+    "name": "M4FOP",
+    "true": false,
+    "margin": 0.427
+   },
+   {
+    "name": "TCJWE",
+    "true": false,
+    "margin": -0.083
+   },
+   {
+    "name": "R55C1",
+    "true": false,
+    "margin": null
+   },
+   {
+    "name": "HQ8ZM",
+    "true": false,
+    "margin": null
+   },
+   {
+    "name": "48XER",
+    "true": false,
+    "margin": 0.359
+   },
+   {
+    "name": "FKK5R",
+    "true": false,
+    "margin": -0.569
+   },
+   {
+    "name": "OE2M1",
+    "true": false,
+    "margin": -0.936
+   },
+   {
+    "name": "VHD24",
+    "true": false,
+    "margin": null
+   },
+   {
+    "name": "N56QO",
+    "true": false,
+    "margin": -1.421
+   },
+   {
+    "name": "4BIMI",
+    "true": false,
+    "margin": 0.247
+   },
+   {
+    "name": "FR5FD",
+    "true": false,
+    "margin": null
+   },
+   {
+    "name": "T3R3K",
+    "true": false,
+    "margin": null
+   },
+   {
+    "name": "PJUM0",
+    "true": false,
+    "margin": -1.514
+   },
+   {
+    "name": "2OJY8",
+    "true": false,
+    "margin": 0.699
+   },
+   {
+    "name": "UBCH6",
+    "true": false,
+    "margin": -1.676
+   },
+   {
+    "name": "8QWE4",
+    "true": false,
+    "margin": 0.724
+   },
+   {
+    "name": "77Z0Z",
+    "true": false,
+    "margin": 0.319
+   },
+   {
+    "name": "2RFLZ",
+    "true": false,
+    "margin": -1.1
+   },
+   {
+    "name": "29R4M",
+    "true": false,
+    "margin": -1.208
+   },
+   {
+    "name": "NX8X9",
+    "true": false,
+    "margin": 0.271
+   },
+   {
+    "name": "EJZZZ",
+    "true": false,
+    "margin": -1.715
+   },
+   {
+    "name": "NBSPH",
+    "true": false,
+    "margin": 0.612
+   },
+   {
+    "name": "B0SV3",
+    "true": false,
+    "margin": -0.425
+   },
+   {
+    "name": "GCI2J",
+    "true": false,
+    "margin": 0.17
+   },
+   {
+    "name": "PXY5Q",
+    "true": false,
+    "margin": -1.459
+   },
+   {
+    "name": "QD1U7",
+    "true": false,
+    "margin": -0.448
+   },
+   {
+    "name": "WXXYY",
+    "true": false,
+    "margin": -1.069
+   },
+   {
+    "name": "YOCI8",
+    "true": false,
+    "margin": -0.846
+   },
+   {
+    "name": "2OHTZ",
+    "true": false,
+    "margin": -1.294
+   },
+   {
+    "name": "FOP0L",
+    "true": false,
+    "margin": -1.741
+   },
+   {
+    "name": "9UPC6",
+    "true": false,
+    "margin": -0.67
+   },
+   {
+    "name": "BFH78",
+    "true": false,
+    "margin": -0.1
+   },
+   {
+    "name": "H411A",
+    "true": false,
+    "margin": -0.117
+   },
+   {
+    "name": "J9T5D",
+    "true": false,
+    "margin": 0.09
+   },
+   {
+    "name": "DWH0T",
+    "true": false,
+    "margin": -0.168
+   },
+   {
+    "name": "RJNAB",
+    "true": false,
+    "margin": -1.184
+   },
+   {
+    "name": "UE638",
+    "true": false,
+    "margin": -0.156
+   },
+   {
+    "name": "8D6PU",
+    "true": false,
+    "margin": null
+   },
+   {
+    "name": "W0QSB",
+    "true": false,
+    "margin": -0.871
+   },
+   {
+    "name": "2XKVQ",
+    "true": false,
+    "margin": 0.39
+   },
+   {
+    "name": "0QAZ7",
+    "true": false,
+    "margin": 0.177
+   },
+   {
+    "name": "DU416",
+    "true": false,
+    "margin": 0.369
+   },
+   {
+    "name": "YZ8HK",
+    "true": false,
+    "margin": -0.485
+   },
+   {
+    "name": "XQVXF",
+    "true": false,
+    "margin": -0.406
+   },
+   {
+    "name": "CS7HY",
+    "true": false,
+    "margin": -0.412
+   },
+   {
+    "name": "8IDIY",
+    "true": false,
+    "margin": 0.316
+   },
+   {
+    "name": "JCT0K",
+    "true": false,
+    "margin": 0.392
+   },
+   {
+    "name": "LQD66",
+    "true": false,
+    "margin": -1.147
+   },
+   {
+    "name": "PUY34",
+    "true": false,
+    "margin": -1.116
+   },
+   {
+    "name": "6IL0C",
+    "true": false,
+    "margin": -0.172
+   },
+   {
+    "name": "NS0ZN",
+    "true": false,
+    "margin": -1.099
+   },
+   {
+    "name": "FSOFF",
+    "true": false,
+    "margin": 0.346
+   },
+   {
+    "name": "47Y1V",
+    "true": false,
+    "margin": 0.051
+   },
+   {
+    "name": "015XE",
+    "true": false,
+    "margin": null
+   },
+   {
+    "name": "YX3V0",
+    "true": false,
+    "margin": -0.512
+   },
+   {
+    "name": "F5UVQ",
+    "true": false,
+    "margin": -0.588
+   },
+   {
+    "name": "XXS99",
+    "true": false,
+    "margin": -0.284
+   },
+   {
+    "name": "SW5TC",
+    "true": false,
+    "margin": 0.442
+   },
+   {
+    "name": "6C0BK",
+    "true": false,
+    "margin": -0.137
+   },
+   {
+    "name": "IQY10",
+    "true": false,
+    "margin": -0.867
+   },
+   {
+    "name": "ZF7YA",
+    "true": false,
+    "margin": -0.49
+   },
+   {
+    "name": "BPT87",
+    "true": false,
+    "margin": 0.068
+   },
+   {
+    "name": "5WS7U",
+    "true": false,
+    "margin": -0.702
+   },
+   {
+    "name": "DX845",
+    "true": false,
+    "margin": -1.609
+   },
+   {
+    "name": "WC5QK",
+    "true": false,
+    "margin": 0.552
+   },
+   {
+    "name": "5CN21",
+    "true": false,
+    "margin": -0.7
+   },
+   {
+    "name": "OVFVJ",
+    "true": false,
+    "margin": 1.377
+   },
+   {
+    "name": "L2502",
+    "true": false,
+    "margin": 0.186
+   },
+   {
+    "name": "R971Z",
+    "true": false,
+    "margin": -0.539
+   },
+   {
+    "name": "EURF2",
+    "true": false,
+    "margin": 1.304
+   },
+   {
+    "name": "4LNPN",
+    "true": false,
+    "margin": 0.651
+   },
+   {
+    "name": "IULK6",
+    "true": false,
+    "margin": -0.994
+   },
+   {
+    "name": "5I5E5",
+    "true": false,
+    "margin": -0.838
+   },
+   {
+    "name": "Y2EID",
+    "true": false,
+    "margin": 0.27
+   },
+   {
+    "name": "ZHRPD",
+    "true": false,
+    "margin": 0.499
+   },
+   {
+    "name": "5SMU6",
+    "true": false,
+    "margin": 0.567
+   },
+   {
+    "name": "MWX5K",
+    "true": false,
+    "margin": -1.636
+   },
+   {
+    "name": "BQ963",
+    "true": false,
+    "margin": -0.339
+   },
+   {
+    "name": "LSCMZ",
+    "true": false,
+    "margin": -0.447
+   },
+   {
+    "name": "TE4PT",
+    "true": false,
+    "margin": 1.019
+   },
+   {
+    "name": "LLRKS",
+    "true": false,
+    "margin": -1.553
+   },
+   {
+    "name": "5D85P",
+    "true": false,
+    "margin": -0.736
+   },
+   {
+    "name": "5W1Z7",
+    "true": false,
+    "margin": null
+   },
+   {
+    "name": "J95U1",
+    "true": false,
+    "margin": -0.618
+   },
+   {
+    "name": "6V20P",
+    "true": false,
+    "margin": null
+   },
+   {
+    "name": "DZUR7",
+    "true": false,
+    "margin": 0.095
+   },
+   {
+    "name": "3KDI5",
+    "true": false,
+    "margin": 0.55
+   },
+   {
+    "name": "RG0JH",
+    "true": false,
+    "margin": null
+   },
+   {
+    "name": "DMO76",
+    "true": false,
+    "margin": null
+   },
+   {
+    "name": "OVFR0",
+    "true": false,
+    "margin": -0.214
+   },
+   {
+    "name": "XZ2WT",
+    "true": false,
+    "margin": 1.04
+   },
+   {
+    "name": "WK9HE",
+    "true": false,
+    "margin": 0.039
+   },
+   {
+    "name": "NHYRG",
+    "true": false,
+    "margin": -0.647
+   },
+   {
+    "name": "UMTLM",
+    "true": false,
+    "margin": -0.383
+   },
+   {
+    "name": "T5SI3",
+    "true": false,
+    "margin": -1.202
+   },
+   {
+    "name": "BLWIW",
+    "true": false,
+    "margin": null
+   },
+   {
+    "name": "95GB4",
+    "true": false,
+    "margin": -0.374
+   }
+  ]
+ }
+}

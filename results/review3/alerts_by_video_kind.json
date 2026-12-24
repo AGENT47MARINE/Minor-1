@@ -1,0 +1,54 @@
+{
+ "MNNIT normal": {
+  "videos": 71,
+  "hiding": 0.268,
+  "eating": 0.408,
+  "throwing": 0.028
+ },
+ "MNNIT hiding": {
+  "videos": 92,
+  "hiding": 0.924,
+  "eating": 0.152,
+  "throwing": 0.098
+ },
+ "Charades eating": {
+  "videos": 128,
+  "hiding": 0.633,
+  "eating": 0.672,
+  "throwing": 0.156
+ },
+ "Charades throwing": {
+  "videos": 131,
+  "hiding": 0.725,
+  "eating": 0.198,
+  "throwing": 0.595
+ },
+ "Charades neither": {
+  "videos": 120,
+  "hiding": 0.525,
+  "eating": 0.225,
+  "throwing": 0.308
+ },
+ "at most 10% shopping false alarms": {
+  "eating": {
+   "shopping false alarms": [
+    7,
+    71
+   ],
+   "found at home": [
+    57,
+    128
+   ]
+  },
+  "throwing": {
+   "shopping false alarms": [
+    2,
+    71
+   ],
+   "found at home": [
+    80,
+    131
+   ]
+  }
+ }
+}

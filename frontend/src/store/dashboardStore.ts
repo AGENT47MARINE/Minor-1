@@ -9,12 +9,12 @@ export interface Person {
   dwell: number;
   score: number;
   flagged: boolean;
-  hiding?: number | null;
+  actions?: Record<string, number> | null;
 }
 
 export interface Incident {
   id: number;
-  type: "POSSIBLE_HIDING" | "SUSPICIOUS_BEHAVIOUR" | "FIRE" | "SMOKE";
+  type: "POSSIBLE_HIDING" | "POSSIBLE_THROWING" | "SUSPICIOUS_BEHAVIOUR" | "FIRE" | "SMOKE";
   time: number;
   score?: number;
   signals?: string[];
@@ -65,10 +65,14 @@ export const useDashboardStore = create<DashboardStore>((set) => ({
 
 export const INCIDENT_NAMES: Record<Incident["type"], string> = {
   POSSIBLE_HIDING: "Possibly hiding an item",
+  POSSIBLE_THROWING: "Possibly throwing something",
   SUSPICIOUS_BEHAVIOUR: "Behaviour to review",
   FIRE: "Possible fire",
   SMOKE: "Possible smoke",
 };
+
+/** Shown for each person but never an alert, the same as EXPERIMENTAL in ai-engine/action_model.py. */
+export const EXPERIMENTAL = ["eating"];
 
 export const pretty = (s: string) => s.replace(/_/g, " ");
 export const clock = (t: number) => new Date(t * 1000).toLocaleTimeString();

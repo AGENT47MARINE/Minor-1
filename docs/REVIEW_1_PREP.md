@@ -1,6 +1,6 @@
 # Review 1: how to present it
 
-> These notes are for the Review 1 version, git commit `88c5d5a`. `demo.bat` now runs the Review 2 model.
+> These notes are for the Review 1 version, git commit `f2e70f4`. `demo.bat` now runs the Review 2 model.
 
 ## The day before
 

@@ -1,0 +1,79 @@
+{
+ "whole (now)": {
+  "eating": {
+   "AUC": 0.773,
+   "penalty": 1.0
+  },
+  "throwing": {
+   "AUC": 0.752,
+   "penalty": 1.0
+  },
+  "average AUC": 0.762,
+  "rise, 95% range": [
+   0.0,
+   0.0
+  ]
+ },
+ "upper": {
+  "eating": {
+   "AUC": 0.756,
+   "penalty": 10.0
+  },
+  "throwing": {
+   "AUC": 0.726,
+   "penalty": 1.0
+  },
+  "average AUC": 0.741,
+  "rise, 95% range": [
+   -0.04,
+   -0.003
+  ]
+ },
+ "whole + upper": {
+  "eating": {
+   "AUC": 0.776,
+   "penalty": 1.0
+  },
+  "throwing": {
+   "AUC": 0.756,
+   "penalty": 1.0
+  },
+  "average AUC": 0.766,
+  "rise, 95% range": [
+   -0.007,
+   0.013
+  ]
+ },
+ "whole, more detail": {
+  "eating": {
+   "AUC": 0.765,
+   "penalty": 10.0
+  },
+  "throwing": {
+   "AUC": 0.761,
+   "penalty": 10.0
+  },
+  "average AUC": 0.763,
+  "rise, 95% range": [
+   -0.02,
+   0.019
+  ]
+ },
+ "whole + upper, more detail": {
+  "eating": {
+   "AUC": 0.774,
+   "penalty": 10.0
+  },
+  "throwing": {
+   "AUC": 0.755,
+   "penalty": 10.0
+  },
+  "average AUC": 0.764,
+  "rise, 95% range": [
+   -0.023,
+   0.023
+  ]
+ },
+ "videos": 400,
+ "people": 93
+}

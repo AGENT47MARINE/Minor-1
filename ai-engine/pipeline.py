@@ -1,7 +1,7 @@
 """One step of the engine: frames in, annotated picture and measurements out."""
 import cv2
 
-from action_model import ActionRecogniser, load_recogniser
+from action_model import EXPERIMENTAL, ActionRecogniser, load_recogniser
 from fire_detection import FireDetector
 from identity_manager import IdentityManager
 from multi_camera import compose, to_mosaic
@@ -11,6 +11,7 @@ from zone_mapping import ZoneMapper
 
 GREEN, RED, AMBER, WHITE = (120, 220, 60), (60, 60, 235), (0, 170, 255), (255, 255, 255)
 ZONE_COLOUR = (230, 160, 60)
+LABELS = {"hiding": "HIDING ITEM", "throwing": "THROWING"}
 
 
 class Pipeline:
@@ -55,9 +56,9 @@ class Pipeline:
         # 3. What each person is doing, from the trained action model.
         chances = {}
         if self.actions:
-            chances, hiding = self.actions.update(originals, now)
-            incidents += [{"type": "POSSIBLE_HIDING", "person": k, "score": chances[k]}
-                          for k in hiding]
+            chances, seen = self.actions.update(originals, now)
+            incidents += [{"type": f"POSSIBLE_{action.upper()}", "person": k, "score": chances[k][action]}
+                          for k, action in seen]
 
         # 4. Fire and smoke cues.
         if self.fire:
@@ -68,7 +69,7 @@ class Pipeline:
             "id": oid, "box": box[:4], "confidence": box[4], "zone": zones.get(oid),
             "dwell": round(self.zones.dwell_in(oid, zones.get(oid)), 1),
             "score": scores.get(oid, 0.0), "flagged": self.scorer.is_flagged(oid),
-            "hiding": chances.get(oid),
+            "actions": chances.get(oid),
         } for oid, box in objects.items()]
         return {
             "people": people,
@@ -116,15 +117,18 @@ class Pipeline:
                         cv2.FONT_HERSHEY_SIMPLEX, 0.55, ZONE_COLOUR, 1, cv2.LINE_AA)
         for p in people:
             x1, y1, x2, y2 = p["box"]
-            hiding = p["hiding"] is not None and p["hiding"] >= ActionRecogniser.THRESHOLD
-            colour = RED if p["flagged"] or hiding else GREEN
+            doing = {a: c for a, c in (p["actions"] or {}).items() if c >= ActionRecogniser.THRESHOLD}
+            alerts = {a: c for a, c in doing.items() if a not in EXPERIMENTAL}
+            colour = RED if p["flagged"] or "hiding" in alerts else AMBER if alerts else GREEN
             cv2.rectangle(image, (x1, y1), (x2, y2), colour, 2, cv2.LINE_AA)
             label = f"#{p['id']}  {p['confidence']:.0%}"
             if p["zone"]:
                 label += f"  {p['zone'].replace('_', ' ')} {p['dwell']:.0f}s"
-            if hiding:
-                label += f"  HIDING ITEM? {p['hiding']:.0%}"
-            elif p["hiding"] is not None:
+            for action, chance in alerts.items():
+                label += f"  {LABELS[action]}? {chance:.0%}"
+            for action in doing.keys() - alerts.keys():
+                label += f"  {action}? (experimental)"
+            if p["actions"] is not None and not doing:
                 label += "  normal"
             if p["flagged"]:
                 label += "  REVIEW"

@@ -1,0 +1,732 @@
+{
+ "shop": [
+  {
+   "name": "Normal (23)",
+   "real": [],
+   "alerts": {},
+   "highest": {
+    "hiding": 0.4,
+    "eating": 0.37,
+    "throwing": 0.29
+   },
+   "judged": true,
+   "alerts on others": 0
+  },
+  {
+   "name": "Normal (36)",
+   "real": [],
+   "alerts": {},
+   "highest": {
+    "hiding": 0.01,
+    "eating": 0.63,
+    "throwing": 0.17
+   },
+   "judged": true,
+   "alerts on others": 0
+  },
+  {
+   "name": "Shoplifting (2)",
+   "real": [
+    "hiding"
+   ],
+   "alerts": {
+    "hiding": 10.3
+   },
+   "highest": {
+    "hiding": 0.86,
+    "eating": 0.38,
+    "throwing": 0.32
+   },
+   "judged": true,
+   "alerts on others": 0
+  },
+  {
+   "name": "Shoplifting (6)",
+   "real": [
+    "hiding"
+   ],
+   "alerts": {
+    "hiding": 5.5
+   },
+   "highest": {
+    "hiding": 1.0,
+    "eating": 0.21,
+    "throwing": 0.27
+   },
+   "judged": true,
+   "alerts on others": 0
+  },
+  {
+   "name": "Shoplifting (31)",
+   "real": [
+    "hiding"
+   ],
+   "alerts": {
+    "hiding": 6.7
+   },
+   "highest": {
+    "hiding": 0.99,
+    "eating": 0.19,
+    "throwing": 0.38
+   },
+   "judged": true,
+   "alerts on others": 0
+  },
+  {
+   "name": "Shoplifting (38)",
+   "real": [
+    "hiding"
+   ],
+   "alerts": {
+    "hiding": 4.6
+   },
+   "highest": {
+    "hiding": 0.72,
+    "eating": 0.1,
+    "throwing": 0.4
+   },
+   "judged": true,
+   "alerts on others": 0
+  },
+  {
+   "name": "Shoplifting (46)",
+   "real": [
+    "hiding"
+   ],
+   "alerts": {
+    "hiding": 4.3
+   },
+   "highest": {
+    "hiding": 0.98,
+    "eating": 0.1,
+    "throwing": 0.29
+   },
+   "judged": true,
+   "alerts on others": 0
+  },
+  {
+   "name": "Shoplifting (48)",
+   "real": [
+    "hiding"
+   ],
+   "alerts": {
+    "hiding": 3.8,
+    "throwing": 8.6
+   },
+   "highest": {
+    "hiding": 0.99,
+    "eating": 0.22,
+    "throwing": 0.51
+   },
+   "judged": true,
+   "alerts on others": 0
+  },
+  {
+   "name": "Normal (41)",
+   "real": [],
+   "alerts": {},
+   "highest": {
+    "hiding": 0.01,
+    "eating": 0.55,
+    "throwing": 0.27
+   },
+   "judged": true,
+   "alerts on others": 0
+  },
+  {
+   "name": "Shoplifting (41)",
+   "real": [
+    "hiding"
+   ],
+   "alerts": {
+    "hiding": 3.8
+   },
+   "highest": {
+    "hiding": 0.55,
+    "eating": 0.11,
+    "throwing": 0.27
+   },
+   "judged": true,
+   "alerts on others": 0
+  },
+  {
+   "name": "Shoplifting (43)",
+   "real": [
+    "hiding"
+   ],
+   "alerts": {
+    "throwing": 5.1,
+    "hiding": 9.1
+   },
+   "highest": {
+    "hiding": 1.0,
+    "eating": 0.34,
+    "throwing": 0.58
+   },
+   "judged": true,
+   "alerts on others": 0
+  },
+  {
+   "name": "Normal (35)",
+   "real": [],
+   "alerts": {
+    "hiding": 5.0,
+    "throwing": 9.8
+   },
+   "highest": {
+    "hiding": 0.68,
+    "eating": 0.34,
+    "throwing": 0.52
+   },
+   "judged": true,
+   "alerts on others": 0
+  },
+  {
+   "name": "Normal (43)",
+   "real": [],
+   "alerts": {
+    "hiding": 8.3
+   },
+   "highest": {
+    "hiding": 0.95,
+    "eating": 0.46,
+    "throwing": 0.29
+   },
+   "judged": true,
+   "alerts on others": 0
+  },
+  {
+   "name": "Shoplifting (4)",
+   "real": [
+    "hiding"
+   ],
+   "alerts": {
+    "hiding": 6.9
+   },
+   "highest": {
+    "hiding": 0.99,
+    "eating": 0.22,
+    "throwing": 0.4
+   },
+   "judged": true,
+   "alerts on others": 0
+  },
+  {
+   "name": "Shoplifting (30)",
+   "real": [
+    "hiding"
+   ],
+   "alerts": {
+    "hiding": 6.7
+   },
+   "highest": {
+    "hiding": 0.89,
+    "eating": 0.32,
+    "throwing": 0.42
+   },
+   "judged": true,
+   "alerts on others": 0
+  },
+  {
+   "name": "Shoplifting (37)",
+   "real": [
+    "hiding"
+   ],
+   "alerts": {
+    "hiding": 4.6,
+    "throwing": 7.0
+   },
+   "highest": {
+    "hiding": 1.0,
+    "eating": 0.18,
+    "throwing": 0.55
+   },
+   "judged": true,
+   "alerts on others": 0
+  },
+  {
+   "name": "Shoplifting (45)",
+   "real": [
+    "hiding"
+   ],
+   "alerts": {
+    "hiding": 5.3
+   },
+   "highest": {
+    "hiding": 1.0,
+    "eating": 0.15,
+    "throwing": 0.39
+   },
+   "judged": true,
+   "alerts on others": 0
+  },
+  {
+   "name": "Shoplifting (47)",
+   "real": [
+    "hiding"
+   ],
+   "alerts": {},
+   "highest": {},
+   "judged": false,
+   "alerts on others": 0
+  },
+  {
+   "name": "Normal (15)",
+   "real": [],
+   "alerts": {},
+   "highest": {
+    "hiding": 0.02,
+    "eating": 0.47,
+    "throwing": 0.38
+   },
+   "judged": true,
+   "alerts on others": 0
+  },
+  {
+   "name": "Shoplifting (24)",
+   "real": [
+    "hiding"
+   ],
+   "alerts": {
+    "hiding": 9.4
+   },
+   "highest": {
+    "hiding": 0.96,
+    "eating": 0.46,
+    "throwing": 0.32
+   },
+   "judged": true,
+   "alerts on others": 0
+  },
+  {
+   "name": "Shoplifting (42)",
+   "real": [
+    "hiding"
+   ],
+   "alerts": {
+    "hiding": 6.2
+   },
+   "highest": {
+    "hiding": 0.55,
+    "eating": 0.35,
+    "throwing": 0.2
+   },
+   "judged": true,
+   "alerts on others": 0
+  },
+  {
+   "name": "Shoplifting (44)",
+   "real": [
+    "hiding"
+   ],
+   "alerts": {
+    "hiding": 4.2
+   },
+   "highest": {
+    "hiding": 1.0,
+    "eating": 0.2,
+    "throwing": 0.42
+   },
+   "judged": true,
+   "alerts on others": 0
+  }
+ ],
+ "home": [
+  {
+   "name": "50EBU",
+   "real": [
+    "eating"
+   ],
+   "alerts": {
+    "hiding": 30.3
+   },
+   "highest": {
+    "hiding": 0.73,
+    "eating": 0.64,
+    "throwing": 0.43
+   },
+   "judged": true,
+   "alerts on others": 0
+  },
+  {
+   "name": "0N4KN",
+   "real": [
+    "eating"
+   ],
+   "alerts": {},
+   "highest": {},
+   "judged": false,
+   "alerts on others": 0
+  },
+  {
+   "name": "JSIRZ",
+   "real": [
+    "eating"
+   ],
+   "alerts": {
+    "hiding": 24.4
+   },
+   "highest": {
+    "hiding": 0.74,
+    "eating": 0.11,
+    "throwing": 0.13
+   },
+   "judged": true,
+   "alerts on others": 0
+  },
+  {
+   "name": "3OZUX",
+   "real": [
+    "eating"
+   ],
+   "alerts": {},
+   "highest": {
+    "hiding": 0,
+    "eating": 0.44,
+    "throwing": 0.13
+   },
+   "judged": true,
+   "alerts on others": 0
+  },
+  {
+   "name": "SH20Q",
+   "real": [
+    "eating",
+    "throwing"
+   ],
+   "alerts": {},
+   "highest": {
+    "hiding": 0.14,
+    "eating": 0.41,
+    "throwing": 0.24
+   },
+   "judged": true,
+   "alerts on others": 0
+  },
+  {
+   "name": "VS7VS",
+   "real": [
+    "throwing"
+   ],
+   "alerts": {
+    "hiding": 17.4,
+    "throwing": 17.4
+   },
+   "highest": {
+    "hiding": 0.89,
+    "eating": 0.42,
+    "throwing": 0.58
+   },
+   "judged": true,
+   "alerts on others": 0
+  },
+  {
+   "name": "OT35M",
+   "real": [
+    "throwing"
+   ],
+   "alerts": {
+    "throwing": 3.9,
+    "hiding": 7.9
+   },
+   "highest": {
+    "hiding": 1.0,
+    "eating": 0.51,
+    "throwing": 0.9
+   },
+   "judged": true,
+   "alerts on others": 0
+  },
+  {
+   "name": "QLFR5",
+   "real": [
+    "throwing"
+   ],
+   "alerts": {
+    "hiding": 27.5
+   },
+   "highest": {
+    "hiding": 0.99,
+    "eating": 0.12,
+    "throwing": 0.41
+   },
+   "judged": true,
+   "alerts on others": 0
+  },
+  {
+   "name": "EXYY8",
+   "real": [
+    "throwing"
+   ],
+   "alerts": {
+    "hiding": 14.1
+   },
+   "highest": {
+    "hiding": 0.67,
+    "eating": 0.27,
+    "throwing": 0.36
+   },
+   "judged": true,
+   "alerts on others": 0
+  },
+  {
+   "name": "PGPSJ",
+   "real": [
+    "throwing"
+   ],
+   "alerts": {
+    "hiding": 13.3
+   },
+   "highest": {
+    "hiding": 0.87,
+    "eating": 0.47,
+    "throwing": 0.49
+   },
+   "judged": true,
+   "alerts on others": 0
+  },
+  {
+   "name": "88ZT4",
+   "real": [],
+   "alerts": {},
+   "highest": {
+    "hiding": 0.2,
+    "eating": 0.61,
+    "throwing": 0.25
+   },
+   "judged": true,
+   "alerts on others": 0
+  },
+  {
+   "name": "H047B",
+   "real": [],
+   "alerts": {
+    "hiding": 14.5,
+    "throwing": 17.5
+   },
+   "highest": {
+    "hiding": 0.86,
+    "eating": 0.46,
+    "throwing": 0.52
+   },
+   "judged": true,
+   "alerts on others": 0
+  },
+  {
+   "name": "422BV",
+   "real": [],
+   "alerts": {},
+   "highest": {},
+   "judged": false,
+   "alerts on others": 0
+  },
+  {
+   "name": "0UK3H",
+   "real": [],
+   "alerts": {},
+   "highest": {},
+   "judged": false,
+   "alerts on others": 0
+  },
+  {
+   "name": "6FJBD",
+   "real": [],
+   "alerts": {},
+   "highest": {
+    "hiding": 0.16,
+    "eating": 0.39,
+    "throwing": 0.13
+   },
+   "judged": true,
+   "alerts on others": 0
+  },
+  {
+   "name": "STHIK",
+   "real": [
+    "eating"
+   ],
+   "alerts": {},
+   "highest": {},
+   "judged": false,
+   "alerts on others": 0
+  },
+  {
+   "name": "9MNZ5",
+   "real": [
+    "eating"
+   ],
+   "alerts": {},
+   "highest": {},
+   "judged": false,
+   "alerts on others": 0
+  },
+  {
+   "name": "CSHTJ",
+   "real": [
+    "eating"
+   ],
+   "alerts": {},
+   "highest": {},
+   "judged": false,
+   "alerts on others": 0
+  },
+  {
+   "name": "KWJ5O",
+   "real": [
+    "eating"
+   ],
+   "alerts": {
+    "hiding": 24.6
+   },
+   "highest": {
+    "hiding": 0.88,
+    "eating": 0.89,
+    "throwing": 0.31
+   },
+   "judged": true,
+   "alerts on others": 0
+  },
+  {
+   "name": "999BP",
+   "real": [
+    "eating"
+   ],
+   "alerts": {
+    "hiding": 3.8
+   },
+   "highest": {
+    "hiding": 0.87,
+    "eating": 0.61,
+    "throwing": 0.41
+   },
+   "judged": true,
+   "alerts on others": 0
+  },
+  {
+   "name": "LE7PM",
+   "real": [
+    "throwing"
+   ],
+   "alerts": {},
+   "highest": {},
+   "judged": false,
+   "alerts on others": 0
+  },
+  {
+   "name": "WUTHF",
+   "real": [
+    "throwing"
+   ],
+   "alerts": {
+    "hiding": 29.0,
+    "throwing": 32.2
+   },
+   "highest": {
+    "hiding": 1.0,
+    "eating": 0.22,
+    "throwing": 0.6
+   },
+   "judged": true,
+   "alerts on others": 1
+  },
+  {
+   "name": "10M0F",
+   "real": [
+    "throwing"
+   ],
+   "alerts": {
+    "throwing": 23.0,
+    "hiding": 23.8
+   },
+   "highest": {
+    "hiding": 0.76,
+    "eating": 0.34,
+    "throwing": 0.65
+   },
+   "judged": true,
+   "alerts on others": 0
+  },
+  {
+   "name": "HBWLV",
+   "real": [
+    "throwing"
+   ],
+   "alerts": {
+    "hiding": 26.2
+   },
+   "highest": {
+    "hiding": 0.59,
+    "eating": 0.15,
+    "throwing": 0.49
+   },
+   "judged": true,
+   "alerts on others": 0
+  },
+  {
+   "name": "XO8NL",
+   "real": [
+    "throwing"
+   ],
+   "alerts": {
+    "hiding": 17.3
+   },
+   "highest": {
+    "hiding": 0.65,
+    "eating": 0.45,
+    "throwing": 0.3
+   },
+   "judged": true,
+   "alerts on others": 0
+  },
+  {
+   "name": "JKGTN",
+   "real": [],
+   "alerts": {
+    "hiding": 17.4
+   },
+   "highest": {
+    "hiding": 0.88,
+    "eating": 0.58,
+    "throwing": 0.42
+   },
+   "judged": true,
+   "alerts on others": 0
+  },
+  {
+   "name": "SAO1A",
+   "real": [],
+   "alerts": {},
+   "highest": {
+    "hiding": 0.07,
+    "eating": 0.6,
+    "throwing": 0.13
+   },
+   "judged": true,
+   "alerts on others": 0
+  },
+  {
+   "name": "0HGNK",
+   "real": [],
+   "alerts": {},
+   "highest": {},
+   "judged": false,
+   "alerts on others": 0
+  },
+  {
+   "name": "4RKKP",
+   "real": [],
+   "alerts": {},
+   "highest": {},
+   "judged": false,
+   "alerts on others": 0
+  },
+  {
+   "name": "DHDCF",
+   "real": [],
+   "alerts": {},
+   "highest": {},
+   "judged": false,
+   "alerts on others": 0
+  }
+ ]
+}

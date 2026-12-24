@@ -256,8 +256,8 @@ def main(folder, model_folder, mode="video"):
         bank = Bank("video", rows, data, labels)
         penalty, cut = choose(bank, rest, [r[2] for r in rest])
         layer = bank.fit(rest, penalty)[0]
-        torch.save({"mean": layer.mean, "std": layer.std, "w": layer.w.detach(), "b": layer.b.detach(),
-                    "threshold": torch.tensor(cut)}, am.WEIGHTS)
+        am.save_layers({"hiding": {"mean": layer.mean, "std": layer.std, "w": layer.w, "b": layer.b,
+                                   "threshold": torch.tensor(cut)}})
         print("saved", am.WEIGHTS, "penalty", penalty, "threshold", round(cut, 2))
 
 

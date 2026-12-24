@@ -6,16 +6,17 @@
 |---|---|---|---|
 | **1. Foundation** | Person tracking and a simple first model: normal vs hiding | Tracking and action demo, first measured results | MNNIT Shoplifting Dataset (2022) |
 | **2. Hiding items** | Stronger model; body pose compared with full video | Improvement over Review 1 and an error analysis | MNNIT; PoseLift (body-pose data from a real shop) |
-| **3. Eating and throwing** | Two more actions | Normal, hiding, eating and throwing told apart | HMDB51 ("eat", "drink", "throw", "pick"); NTU RGB+D 120 if access is granted |
+| **3. Eating and throwing** | Two more actions | Normal, hiding, eating and throwing told apart | Charades (home videos with the time of each action); HMDB51 as a second test |
 | **4. Final system** | Item picked, then hidden or eaten, packet thrown, no billing | Shop video in, alerts with clips out; final accuracy and false alarms | Kaggle "shoplifting dataset 2.0" as an unseen final test |
 
 ## Known gaps
 
 - No public dataset found for opening or dumping a **wrapper**. "Throw" is the closest class.
 - No public video found of the whole eating sequence. Steps are detected separately and joined with rules.
-- HMDB51 comes from films and web video, not shop cameras.
+- Charades was filmed in homes and HMDB51 comes from films and web video, not shop cameras. Review 3 showed that this matters: reading a product is often mistaken for eating.
+- No public video found of people eating in a shop. Our own recordings would fill this gap.
 - The Kaggle dataset has no clear licence. Check with the guide before using it.
-- NTU RGB+D 120 must be requested through the college with a faculty supervisor.
+- NTU RGB+D 120 was not used. It must be requested through the college with a faculty supervisor.
 
 ## How the system works
 

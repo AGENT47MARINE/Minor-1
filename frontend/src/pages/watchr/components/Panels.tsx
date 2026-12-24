@@ -1,6 +1,6 @@
 import { ReactNode, useEffect, useState } from "react";
 import { Area, AreaChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { API_BASE, clock, Incident, INCIDENT_NAMES, pretty, useDashboardStore } from "@/store/dashboardStore";
+import { API_BASE, clock, EXPERIMENTAL, Incident, INCIDENT_NAMES, Person, pretty, useDashboardStore } from "@/store/dashboardStore";
 import { BaseCard } from "./DashboardUI";
 
 export function Panel({ title, note, className, children }: {
@@ -92,6 +92,11 @@ export function IncidentList({ types, limit }: { types?: Incident["type"][]; lim
   );
 }
 
+/** Actions the model thinks are happening, such as "hiding? 89%". */
+const seen = (actions: Person["actions"]) => Object.entries(actions ?? {}).filter(([, c]) => c >= 0.5);
+const describe = ([name, c]: [string, number]) =>
+  `${name}? ${Math.round(c * 100)}%${EXPERIMENTAL.includes(name) ? " (experimental)" : ""}`;
+
 export function PeopleTable() {
   const people = useDashboardStore((s) => s.data.people);
   if (people.length === 0) return <Empty>No one in view.</Empty>;
@@ -107,8 +112,8 @@ export function PeopleTable() {
             <td>{Math.round(p.confidence * 100)}%</td>
             <td>{p.zone ? pretty(p.zone) : "–"}</td>
             <td>{p.zone ? `${Math.round(p.dwell)}s` : "–"}</td>
-            <td style={{ color: (p.hiding ?? 0) >= 0.5 ? "var(--negative)" : undefined }}>
-              {p.hiding == null ? "not judged yet" : p.hiding >= 0.5 ? `hiding? ${Math.round(p.hiding * 100)}%` : "normal"}
+            <td style={{ color: seen(p.actions).some(([name]) => !EXPERIMENTAL.includes(name)) ? "var(--negative)" : undefined }}>
+              {p.actions == null ? "not judged yet" : seen(p.actions).map(describe).join(", ") || "normal"}
             </td>
             <td style={{ color: p.flagged ? "var(--negative)" : undefined }}>
               {p.score.toFixed(2)}{p.flagged && " · review"}

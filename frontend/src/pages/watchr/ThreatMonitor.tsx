@@ -12,8 +12,9 @@ export default function ThreatMonitor() {
   return (
     <div className="dashboard-grid min-h-screen">
       <Panel className="col-8" title="Live camera"><LiveVideo /></Panel>
-      <Panel className="col-4" title="Behaviour to review"><IncidentList types={["POSSIBLE_HIDING", "SUSPICIOUS_BEHAVIOUR"]} /></Panel>
-      <Panel className="col-6" title="People tracked now"><PeopleTable /></Panel>
+      <Panel className="col-4" title="Behaviour to review"><IncidentList types={["POSSIBLE_HIDING", "POSSIBLE_THROWING", "SUSPICIOUS_BEHAVIOUR"]} /></Panel>
+      <Panel className="col-6" title="People tracked now"
+        note="Eating is experimental: it is shown here but never raises an alert, because it often mistakes reading a product for eating."><PeopleTable /></Panel>
       <Panel className="col-6" title="How the rule score works"
         note="Separate from the trained action model: these are hand-written zone rules. Someone is flagged at 0.50 or more, and only if they skipped billing.">
         <dl className="space-y-3 text-sm">
